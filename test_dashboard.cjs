@@ -1,0 +1,176 @@
+// Run pure scoring functions against the bundled recordings without opening a browser.
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const html = fs.readFileSync('index.html','utf8')
+const data = JSON.parse(html.split('const DATA=')[1].split(/;\r?\n/)[0])
+const code = fs.readFileSync('spatial/viewer.js','utf8')
+const score = new Function('list','keys','versions',
+  code.slice(code.indexOf('const eq='),code.indexOf('const dot='))+
+  code.slice(code.indexOf('function values'),code.indexOf('function table'))+
+  'return summary(list)')
+const ref = fs.readFileSync('out/versions/metrics.csv','utf8').trim().split(/\r?\n/).slice(1).map(s=>s.split(','))
+const close = (a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' != '+b)
+for(const domain of ['poke','firered']){
+  const list=Object.values(data.sets[domain]).flatMap(s=>s.rows)
+  const sums=score(list,['view','move','loc'],4)
+  for(const [i,mode] of ['zero','online','transfer','context'].entries()){
+    const row=ref.find(r=>r[0]===domain&&r[1]===mode)
+    assert.equal(list.length,+row[2])
+    ;[7,5,4].forEach((col,k)=>close(sums[k][i],+row[col]))
+  }
+}
+for(const d of ['poke','firered']){
+const pairs=Object.values(data.sets[d+'_paired']).flatMap(s=>s.rows)
+const {frameAt,partnerAt}=new Function(code.slice(code.indexOf('function frameAt'),code.indexOf('function table'))+';return {frameAt,partnerAt}')()
+for(const {rows} of Object.values(data.sets[d+'_paired'])){
+ for(const [i,row] of rows.entries()){
+  const j=partnerAt(rows,i)
+  assert.notEqual(i,j)
+  assert.equal(partnerAt(rows,j),i)
+  assert.equal(rows[j].t,row.t)
+  assert.equal(rows[j].a,row.a)
+  assert.equal(frameAt(rows,i,true,row.t/30),i)
+  assert.equal(rows[frameAt(rows,i,true,-1)].t,0)
+  assert.equal(rows[frameAt(rows,i,true,2)].t,30)
+ }
+}
+console.log('Checked paired timeline and switching for',pairs.length,'frames')
+const rates=fs.readFileSync('out/versions/'+d+'/paired_accuracy.csv','utf8').trim().split(/\r?\n/).slice(1)
+for(const line of rates){
+  const [t,...v]=line.split(',').map(Number)
+  score(pairs.filter(r=>r.t===t),['loc'],3)[0].forEach((x,i)=>close(x,v[i]))
+}
+}
+assert.equal(data.old.length,30)
+assert.doesNotMatch(html,/sokoban|推箱子/i)
+const controls=fs.readFileSync('out/versions/motion_controls.csv','utf8').trim().split(/\r?\n/).slice(1)
+for(const line of controls){
+  const [domain,region,mode,n,blocked,acc,recall]=line.split(',')
+  const regions=data.sets[domain]
+  const rows=(+region===0?Object.values(regions):[regions[region]]).flatMap(m=>m.rows)
+  const model=['zero','online','transfer','context'].indexOf(mode)
+  const source=mode==='source_action_only'?(domain==='poke'?'firered':'poke'):domain
+  const hit=r=>(model<0?data.priors[source][r.a]:r.motion[model])===r.actual
+  const staticRows=rows.filter(r=>r.actual===4)
+  assert.equal(rows.length,+n)
+  assert.equal(staticRows.length,+blocked)
+  close(rows.filter(hit).length/n,+acc)
+  close(staticRows.filter(hit).length/blocked,+recall)
+}
+console.log('Verified',controls.length,'motion and blocked controls.')
+const cellStats=new Function(code.slice(code.indexOf('function cellStats'),code.indexOf('const ink='))+';return cellStats')()
+const errors=fs.readFileSync('out/versions/tile_errors.csv','utf8').trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
+for(const d of ['poke','firered'])for(const [region,m] of Object.entries(data.sets[d])){
+  for(const [i,mode] of ['zero','online','transfer','context'].entries()){
+    const {cells,outside,errors:bad}=cellStats(m,i)
+    const sample=errors.filter(e=>e[0]===d&&e[1]===region&&e[2]===mode)
+    assert.equal(sample.length,bad.reduce((n,c)=>n+c.errors.length,0)+outside.length)
+    for(const e of sample){
+      const index=m.rows.findIndex(r=>r.ep===+e[3]&&r.t===+e[4])
+      const row=m.rows[index]
+      assert.deepEqual(row.target,[+e[6],+e[7]])
+      if(e[9]==='outside'){assert.ok(outside.includes(index));continue}
+      const c=cells.get(+e[6]*m.w+ +e[7])
+      assert.ok(c.errors.includes(index))
+      assert.equal(c.tile,+e[8])
+      assert.equal(c.tries,+e[10])
+      assert.equal(c.errors.length,+e[11])
+      assert.equal(c.kind===0?'false_block':'false_pass',e[9])
+      if(c.kind===0)assert.deepEqual(row.target,row.pos)
+      else assert.notDeepEqual(row.target,row.pos)
+    }
+  }
+}
+console.log('Checked',errors.length,'misclassification events across six maps and four modes.')
+const {items,spaces}=data.embedding
+assert.equal(new Set(items.map(r=>r.id)).size,items.length)
+const emb=fs.readFileSync('spatial/embedding.js','utf8')
+const distance=new Function(emb.slice(emb.indexOf('function distances'),emb.indexOf('function thumb'))+';return distances')()
+for(const s of Object.values(spaces)){
+  assert.equal(s.group.length,items.length)
+  assert.equal(s.xy.length,items.length)
+  assert.ok(s.z.every(z=>z.length===32&&z.every(Number.isFinite)))
+  const i=items.findIndex(r=>r.id===180),dist=distance(s.z,i)
+  assert.equal(dist[i],0)
+  assert.ok(dist.every(Number.isFinite))
+  for(const j of [0,100,200])assert.equal(dist[j],distance(s.z,j)[i])
+}
+for(const r of items){
+  if(!r.example) continue
+  const [d,area,id]=r.example
+  assert.equal(data.sets[d][area].map[id],r.id)
+}
+assert.equal(items.reduce((a,r)=>a+r.errors[0]+r.errors[1],0),
+  errors.filter(e=>e[2]==='transfer'&&e[9]!=='outside').length)
+console.log('Validated embeddings and cross-version error links for',items.length,'tiles')
+assert.equal(Object.keys(data.long).length,6)
+for(const m of Object.values(data.long)){
+ for(const [i,r] of m.records.entries()){
+  const policy=i%2
+  assert.equal(m.paths[policy].length,10001)
+  assert.equal(m.first[policy].filter(t=>t<=r.step).length,r.covered)
+  close(r.coverage,r.covered/m.total)
+  assert.equal(Buffer.from(m.maps[policy][i>>1],'base64').length,Math.ceil(m.total/8))
+ }
+}
+console.log('Verified six continuous exploration datasets')
+const fx=data.effects
+for(const policy of ['active','random'])for(const d of ['poke','firered']){
+ const frames=fx[policy][d]
+ assert.deepEqual(frames[0],{})
+ for(const t of [100,1000,10000]){
+  const rows=Object.values(frames[t])
+  assert.ok(rows.reduce((s,r)=>s+r[1].flat().reduce((x,y)=>x+y,0),0)<=3*t)
+  for(const [,a] of rows)assert.ok(a.length===4&&a.every(v=>v.length===9))
+ }
+ const f=frames[10000]
+ const pairs=Object.keys(f).map(id=>[data.embedding.spaces.texture.group[data.embedding.items.findIndex(r=>r.id==id)],f[id][0]])
+ const mixed=new Set(pairs.filter(([v,g])=>pairs.some(([w,h])=>v===w&&g!==h)).map(x=>x[0]))
+ console.log(policy,d,pairs.length,'tiles, mixed texture clusters',mixed.size,'of',new Set(pairs.map(x=>x[0])).size)
+}
+const elements={}
+const el=id=>elements[id]??={id,style:{},append(){},replaceChildren(...a){this.children=a},querySelectorAll(){return Object.values(elements)}}
+for(const [k,v] of Object.entries({Domain:'firered',Space:'texture',Policy:'active',Step:'10000',Tile:''}))el('ef'+k).value=v
+new Function('DATA','$','document','options','thumb','pct','colors',fs.readFileSync('spatial/embedding.js','utf8').split('function thumb')[0]+fs.readFileSync('spatial/effects.js','utf8')+';openEffects()')(data,el,{createElement:()=>({style:{},append(){}})},()=>{},()=>{},String,['blue','green'])
+for(const d of ['poke','firered']){
+ el('efDomain').value=d; el('efDomain').onchange()
+ for(const t of [0,100,1000,10000]){
+  el('efStep').value=t;el('efStep').onchange()
+  el('efAll').children[0].onclick()
+  assert.ok(el('efStats').textContent.includes('有效交互'))
+ }
+}
+assert.equal(Object.keys(data.feedback).length,6)
+for(const [key,m] of Object.entries(data.feedback)){
+ assert.deepEqual(m.paths[0],data.long[key].paths[1])
+ assert.deepEqual(m.maps[0],data.long[key].maps[1])
+ assert.equal(m.paths[1].length,10001)
+}
+const ctx=new Proxy({},{get:()=>()=>{}})
+new Function('DATA','$','canvas','options','tiles','pct','editions','places','tab','let exportRows;'+fs.readFileSync('spatial/longrun.js','utf8')+';openLong()')(data,el,()=>[ctx,500,240],()=>{},()=>{},x=>(100*x).toFixed(2),{},[],'feedback')
+assert.match(el('coverageNumbers').innerHTML,/54.08/)
+assert.match(el('unseenNumbers').innerHTML,/80.56/)
+el('longSeek').value=0
+el('longSeek').oninput()
+assert.match(el('unseenNumbers').innerHTML,/—/)
+assert.equal(data.seeds.seeds.length,10)
+assert.equal(Object.keys(data.seeds.maps).length,6)
+const initSeed=new Function('DATA','$','canvas','options','pct','editions','places','let exportRows;'+fs.readFileSync('spatial/seeds.js','utf8')+';openSeeds();return ()=>exportRows')
+el('seedMetric').value=1
+el('seedRange').value=data.seeds.steps.indexOf(1000)
+const readSeed=initSeed(data,el,()=>[ctx,600,250],id=>{el(id).value='all'},x=>(100*x).toFixed(2),{},[])
+assert.match(el('seedValue0').innerHTML,/47.01/)
+assert.match(el('seedValue0').innerHTML,/\+1.71/)
+const reference=fs.readFileSync('results/paired.csv','utf8').trim().split(/\r?\n/).slice(1).map(x=>x.split(','))
+for(const map of ['all',...Object.keys(data.seeds.maps)])for(const metric of [1,2]){
+ el('seedMap').value=map
+ el('seedMetric').value=metric
+ el('seedDiff').checked=metric===2
+ el('seedRange').value=data.seeds.steps.length-1
+ el('seedRange').oninput()
+ const ref=reference.filter(r=>r[0]===map&&r[2]!==(['','accuracy','matched'][metric]))
+ readSeed().slice(1).sort((a,b)=>a[1]-b[1]).forEach((row,i)=>row.slice(3).forEach((v,j)=>close(+ref[i][j+3],v)))
+}
+console.log('Verified paired confidence intervals and seed counts on all maps')
+new Function(html.split('<script>')[1].split('</script>')[0])
+
