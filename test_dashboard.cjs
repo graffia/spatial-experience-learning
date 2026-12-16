@@ -174,3 +174,54 @@ for(const map of ['all',...Object.keys(data.seeds.maps)])for(const metric of [1,
 console.log('Verified paired confidence intervals and seed counts on all maps')
 new Function(html.split('<script>')[1].split('</script>')[0])
 
+const scoreWorld=new Function(fs.readFileSync('spatial/world.js','utf8')+';return worldScore')()
+for(const [d,n,size,covered] of [['firered',309,219659,32626],['poke',29,15916,1643]]){
+ const {regions,runs}=data.world[d]
+ assert.equal(regions.length,n)
+ assert.equal(regions.reduce((a,r)=>a+r.grid.length,0),size)
+ for(const region of regions){
+  assert.equal(region.grid.length,region.truth.length)
+  assert.equal(region.grid.length%region.w,0)
+ }
+ for(const [name,steps] of Object.entries(runs)){
+  let prev=0
+  for(const [t,memory] of Object.entries(steps)){
+   const count=regions.reduce((s,r)=>s+scoreWorld(r,memory).seen,0)
+   assert.ok(count>=prev&&count<=size)
+   if(t==10000&&name==='ViridianCity')assert.equal(count,covered)
+   prev=count
+  }
+ }
+}
+console.log('Verified world coverage on all 338 layouts')
+const worldCode=fs.readFileSync('spatial/world.js','utf8')
+const {worldCompare,worldNumbers}=new Function(worldCode+';return {worldCompare,worldNumbers}')()
+const worldRef=fs.readFileSync('results/world_comparison.csv','utf8').trim().split(/\r?\n/).slice(1)
+let checked=0
+for(const [domain,world] of Object.entries(data.world))for(const [name,steps] of Object.entries(world.runs)){
+ for(const t of Object.keys(steps))for(const [j,limit] of world.limits.entries()){
+  const groups=worldCompare(world,name,t,j+1)
+  for(const scope of ['all','other'])groups.forEach((g,i)=>{
+   const [d,s,step,l,sc,method,...vals]=worldRef[checked++].split(',')
+   assert.deepEqual([d,s,step,+l,sc,method],[domain,name,t,limit,scope,['exact','visual','context'][i]])
+   const actual=worldNumbers(scope==='all'?g:g.filter(r=>r.region.name!==name))
+   actual.forEach((n,k)=>n==null?assert.equal(vals[k],''):close(+vals[k],n))
+  })
+ }
+}
+assert.equal(checked,worldRef.length)
+console.log('Verified all',checked,'world comparison rows')
+const worldControls={}
+function control(id){
+ return worldControls[id]??={value:'',style:{},getContext:()=>ctx,replaceChildren(...kids){this.children=kids}}
+}
+for(const [k,v] of Object.entries({wd:'firered',wlimit:2,wmethod:2}))control(k).value=v
+const exportWorld=new Function('DATA','$','document','options','pct','let exportRows;'+worldCode+';openWorld();return ()=>exportRows')(data,control,{createElement:()=>({style:{},setAttribute(){},classList:{toggle(){}}})},()=>{},x=>(100*x).toFixed(2))
+assert.match(control('wm').innerHTML,/33.31/)
+control('wmethod').value=1;control('wmethod').onchange()
+control('wgrid').children[4].onclick()
+control('wadded').checked=true;control('wadded').onchange()
+control('wd').value='poke';control('wd').onchange()
+control('wlimit').value=1;control('wlimit').onchange()
+assert.equal(exportWorld().length,1+6+29*3)
+

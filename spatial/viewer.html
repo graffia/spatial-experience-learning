@@ -82,11 +82,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #seedRange{flex:1;min-width:120px}
 #seeds .duo{line-height:1.9}
 @media(max-width:750px){#seeds .duo{grid-template-columns:1fr}}
+#wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:4px}
+#wgrid button{padding:0;border:0;border-radius:3px;aspect-ratio:1}
+#wgrid .selected,#wgrid button:hover{outline:2px solid #ffae63}
+#wc{width:100%;height:320px;image-rendering:pixelated;object-fit:contain}
+#wr{max-width:100%}#wlist{max-height:350px;overflow:auto}
+@media(max-width:750px){#world .duo{grid-template-columns:1fr}}
 </style></head><body>
 <header><svg width="34" height="34" viewBox="0 0 32 32" fill="#b5f46b"><path d="M13 1h6v5h-2v3h10v4h4v13h-4v4H5v-4H1V13h4V9h10V6h-2z"/><path fill="#101620" d="M6 13h20v12H6z"/><path d="M10 16h3v6h-3zm9 0h3v6h-3z"/></svg><h1>空间探索台</h1><small>RED × FIRERED</small>
-<nav><button data-tab="seeds">多种子对照</button><button data-tab="long">万步探索</button><button data-tab="feedback">反馈实验</button><button data-tab="effects">视觉 × 动作</button><button data-tab="compare">红 × 火红</button><button data-tab="embed">图块聚类</button><button data-tab="motion">空间预测</button><button data-tab="paired">相同视野定位</button><button data-tab="archive">旧版地图探索</button></nav>
+<nav><button data-tab="world">全图覆盖</button><button data-tab="seeds">多种子对照</button><button data-tab="long">万步探索</button><button data-tab="feedback">反馈实验</button><button data-tab="effects">视觉 × 动作</button><button data-tab="compare">红 × 火红</button><button data-tab="embed">图块聚类</button><button data-tab="motion">空间预测</button><button data-tab="paired">相同视野定位</button><button data-tab="archive">旧版地图探索</button></nav>
 <button class="right" id="download">↓ 导出 CSV</button></header>
-<main><div id="seeds" hidden></div><div id="effects" hidden></div><div id="long" hidden></div><div id="embed" hidden></div><section id="compare" class="pad" hidden></section><div id="lab"><section>
+<main><div id="world" hidden></div><div id="seeds" hidden></div><div id="effects" hidden></div><div id="long" hidden></div><div id="embed" hidden></div><section id="compare" class="pad" hidden></section><div id="lab"><section>
 <div class="controls"><select id="domain" aria-label="环境"><option value="poke">宝可梦红</option><option value="firered">宝可梦火红</option></select><select id="region" aria-label="地图"></select><select id="episode" aria-label="回合"></select><button id="pair" hidden>同一步切换 A/B</button><button id="diff" class="right">下一处分歧 ↗</button></div>
 <div id="stage"><canvas id="map"></canvas><div class="floating"><button id="fit">全图</button><button id="follow">跟随</button><button id="minus">−</button><button id="plus">＋</button></div></div>
 <div class="legend" id="legend"></div>

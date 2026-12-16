@@ -221,7 +221,9 @@ def build():
     embedding = describe(sets,atlas,OUT/'versions')
     seed_path=ROOT/'results'/'seeds.json'
     seeds=json.loads(seed_path.read_text()) if seed_path.exists() else None
-    payload = json.dumps(dict(seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
+    world_path=ROOT/'results'/'world.json'
+    world=json.loads(world_path.read_text()) if world_path.exists() else None
+    payload = json.dumps(dict(world=world,seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
                          ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     html = (ASSETS/'viewer.html').read_text(encoding='utf8')
     script = (ASSETS/'viewer.js').read_text(encoding='utf8')
@@ -229,6 +231,7 @@ def build():
     script = script.replace('/*LONGRUN*/',(ASSETS/'longrun.js').read_text(encoding='utf8'))
     script = script.replace('/*EFFECTS*/',(ASSETS/'effects.js').read_text(encoding='utf8'))
     script = script.replace('/*SEEDS*/',(ASSETS/'seeds.js').read_text(encoding='utf8'))
+    script = script.replace('/*WORLD*/',(ASSETS/'world.js').read_text(encoding='utf8'))
     html = html.replace('/*SCRIPT*/',script)
     (ROOT/'index.html').write_text(html.replace('/*RECORDS*/',payload),encoding='utf8')
 

@@ -1,8 +1,14 @@
 # Spatial Experience Learning · 宝可梦红 × 火红
 
-[打开版本对比 UI](index.html) · [实验设计与复现](SPATIAL.md) · [历史实验文档](HISTORICAL.md)
+[在线 UI](https://graffia.github.io/spatial-experience-learning/) · [离线页面](index.html) · [实验设计与复现](SPATIAL.md) · [历史实验文档](HISTORICAL.md)
 
-下载仓库后直接打开 index.html 即可离线查看多种子对照。选择单图或六图平均，点击曲线选择步数。阴影是逐点 95% 置信区间，勾选“只看反馈增益”可查看配对差值。反馈实验页保留基础种子 42 的逐步轨迹。
+## 全图覆盖
+
+默认页比较完全匹配、视觉相似、视觉加环境三种策略。可切换版本、学习地点、步数和距离上限。点击布局方格查看逐格误判，勾选“只标出新增格”查看超出完全匹配范围的预测。[全部结果 CSV](results/world_comparison.csv)
+
+以火红版常青市的单次万步轨迹为例，距离上限为 20 时，三种策略在 309 个布局的覆盖率依次为 14.85%、55.82%、33.31%，覆盖格准确率依次为 98.39%、81.39%、92.48%。两种扩展方法在共同新增格上的准确率分别为 86.71% 和 87.67%。红版只统计 29 个有标定数据的区域。
+
+下载仓库后直接打开 index.html 即可离线查看。切换到多种子对照页可查看另一项探索实验。选择单图或六图平均，点击曲线选择步数。阴影是逐点 95% 置信区间，勾选“只看反馈增益”可查看配对差值。反馈实验页保留基础种子 42 的逐步轨迹。
 
 ## 10 个种子的结果
 
@@ -23,8 +29,10 @@ python -m venv .venv
 .\.venv\Scripts\python -m spatial.feedback
 .\.venv\Scripts\python -m spatial.seeds
 .\.venv\Scripts\python -m spatial.seed_report
+.\.venv\Scripts\python -m spatial.world_eval
+.\.venv\Scripts\python -m spatial.world_report
 .\.venv\Scripts\python -m spatial.dashboard
-.\.venv\Scripts\python -m unittest test_spatial
+.\.venv\Scripts\python -m unittest test_spatial test_effects test_world
 node test_dashboard.cjs
 ```
 

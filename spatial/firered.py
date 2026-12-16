@@ -33,6 +33,9 @@ def fetch(path):
 
 @lru_cache(None)
 def tilebank(name,primary):
+    if name=='silph_co':
+        tiles,_,rgb=tilebank('condominiums',False)
+        return tiles,np.frombuffer(fetch('tilesets/secondary/silph_co/metatiles.bin'),dtype='<u2').reshape(-1,2,2,2),rgb
     base = 'tilesets/'+('primary/' if primary else 'secondary/')+name+'/'
     palettes = range(7) if primary else range(7,13)
     paths = ['tiles.png','metatiles.bin']+[f'palettes/{i:02}.pal' for i in palettes]
@@ -48,17 +51,29 @@ def tilebank(name,primary):
 @lru_cache(None)
 def region(index):
     name,w,h,secondary = REGIONS[index]
+    return decode(name,w,h,secondary,'general')
+
+
+def decode(name,w,h,secondary,base,report=False):
     grid = np.frombuffer(fetch(f'layouts/{name}/map.bin'),dtype='<u2').reshape(h,w)
-    primary = tilebank('general',True)
+    primary = tilebank(base,True)
     assert len(primary[0])==len(primary[1])==640
     tiles,blocks,palette = [np.concatenate(parts) for parts in zip(primary,tilebank(secondary,False))]
     ids = grid & 1023
     unique,inv = np.unique(ids,return_inverse=True)
     codes = blocks[unique]
+    indices = codes & 1023
+    invalid = (indices>=len(tiles)) | ((codes>>12)>=len(palette))
+    if not report and invalid.any():
+        raise ValueError(name)
+    codes = np.where(invalid,0,codes)
     pixels = tiles[codes & 1023]
     pixels = np.where((codes & 1024)[...,None,None],pixels[...,::-1],pixels)
     pixels = np.where((codes & 2048)[...,None,None],pixels[...,::-1,:],pixels)
     rgb = palette[(codes>>12)[...,None,None],pixels]
     merged = np.where((pixels[:,1]!=0)[...,None],rgb[:,1],rgb[:,0])
     full = merged.transpose(0,1,3,2,4,5).reshape(-1,16,16,3)
-    return full[inv.reshape(h,w)],(grid & 0x0c00)==0
+    result = full[inv.reshape(h,w)],(grid & 0x0c00)==0
+    if report:
+        return (*result,invalid.any((1,2,3))[inv.reshape(h,w)])
+    return result
