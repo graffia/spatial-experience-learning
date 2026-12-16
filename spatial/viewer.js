@@ -175,6 +175,8 @@ function init(t){
  $('effects').hidden=tab!=='effects'
  $('seeds').hidden=tab!=='seeds'
  $('world').hidden=tab!=='world'
+ $('attention').hidden=tab!=='attention'
+ if(tab==='attention'){openAttention();return}
  if(tab==='world'){openWorld();return}
  if(tab==='seeds'){openSeeds();return}
  if(tab==='effects'){openEffects();return}
@@ -376,6 +378,7 @@ function archive(){
 }
 /*LONGRUN*/
 /*WORLD*/
+/*ATTENTION*/
 /*SEEDS*/
 /*EMBEDDING*/
 /*EFFECTS*/
@@ -414,7 +417,7 @@ $('download').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+exportRows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
  a.download='comparison-'+tab+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-window.onresize=()=>{if(tab==='world')return;if(tab==='seeds')drawSeeds();else if(tab==='long'||tab==='feedback')drawLong();else if(tab==='embed')drawSpace();else if(tab==='compare')drawCompare();else if(rows&&tab!=='archive'&&tab!=='effects'){map();chart()}}
-atlas.onload=()=>init(DATA.world?'world':DATA.seeds?'seeds':Object.keys(DATA.long).length?'long':'compare')
+window.onresize=()=>{if(tab==='attention'||tab==='world')return;if(tab==='seeds')drawSeeds();else if(tab==='long'||tab==='feedback')drawLong();else if(tab==='embed')drawSpace();else if(tab==='compare')drawCompare();else if(rows&&tab!=='archive'&&tab!=='effects'){map();chart()}}
+atlas.onload=()=>init(DATA.attention?'attention':DATA.world?'world':DATA.seeds?'seeds':Object.keys(DATA.long).length?'long':'compare')
 atlas.src='data:image/png;base64,'+DATA.atlas
 })()

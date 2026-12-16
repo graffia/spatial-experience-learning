@@ -88,11 +88,24 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #wc{width:100%;height:320px;image-rendering:pixelated;object-fit:contain}
 #wr{max-width:100%}#wlist{max-height:350px;overflow:auto}
 @media(max-width:750px){#world .duo{grid-template-columns:1fr}}
+#attCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+#attCards article{padding:14px;background:#101721;border-radius:12px;border:1px solid var(--edge)}
+#attCards p{margin:4px 0 10px}
+#attCards small,#attLegend{color:#afbed0;font-size:13px}
+.attControls{margin:18px 0 10px}
+.attGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:5px 0 14px}
+.attGrid button{display:block;padding:0;border:0;border-radius:4px;height:clamp(32px,3.4vw,54px);font:12px Consolas,monospace}
+.attGrid button:nth-child(13){outline:1px solid #f1f6ff;outline-offset:-2px}
+.attGrid button:hover,.attGrid button:focus-visible{outline:2px solid #fff}
+#attNote{padding:12px;background:#202b39;border-radius:8px}
+#attention summary{cursor:pointer;color:var(--lime)}
+@media(max-width:1100px){#attCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){#attCards{grid-template-columns:1fr}.attGrid button{height:38px}}
 </style></head><body>
 <header><svg width="34" height="34" viewBox="0 0 32 32" fill="#b5f46b"><path d="M13 1h6v5h-2v3h10v4h4v13h-4v4H5v-4H1V13h4V9h10V6h-2z"/><path fill="#101620" d="M6 13h20v12H6z"/><path d="M10 16h3v6h-3zm9 0h3v6h-3z"/></svg><h1>空间探索台</h1><small>RED × FIRERED</small>
-<nav><button data-tab="world">全图覆盖</button><button data-tab="seeds">多种子对照</button><button data-tab="long">万步探索</button><button data-tab="feedback">反馈实验</button><button data-tab="effects">视觉 × 动作</button><button data-tab="compare">红 × 火红</button><button data-tab="embed">图块聚类</button><button data-tab="motion">空间预测</button><button data-tab="paired">相同视野定位</button><button data-tab="archive">旧版地图探索</button></nav>
+<nav><button data-tab="attention">动作注意力</button><button data-tab="world">全图覆盖</button><button data-tab="seeds">多种子对照</button><button data-tab="long">万步探索</button><button data-tab="feedback">反馈实验</button><button data-tab="effects">视觉 × 动作</button><button data-tab="compare">红 × 火红</button><button data-tab="embed">图块聚类</button><button data-tab="motion">空间预测</button><button data-tab="paired">相同视野定位</button><button data-tab="archive">旧版地图探索</button></nav>
 <button class="right" id="download">↓ 导出 CSV</button></header>
-<main><div id="world" hidden></div><div id="seeds" hidden></div><div id="effects" hidden></div><div id="long" hidden></div><div id="embed" hidden></div><section id="compare" class="pad" hidden></section><div id="lab"><section>
+<main><div id="attention" hidden></div><div id="world" hidden></div><div id="seeds" hidden></div><div id="effects" hidden></div><div id="long" hidden></div><div id="embed" hidden></div><section id="compare" class="pad" hidden></section><div id="lab"><section>
 <div class="controls"><select id="domain" aria-label="环境"><option value="poke">宝可梦红</option><option value="firered">宝可梦火红</option></select><select id="region" aria-label="地图"></select><select id="episode" aria-label="回合"></select><button id="pair" hidden>同一步切换 A/B</button><button id="diff" class="right">下一处分歧 ↗</button></div>
 <div id="stage"><canvas id="map"></canvas><div class="floating"><button id="fit">全图</button><button id="follow">跟随</button><button id="minus">−</button><button id="plus">＋</button></div></div>
 <div class="legend" id="legend"></div>

@@ -2,9 +2,15 @@
 
 [在线 UI](https://graffia.github.io/spatial-experience-learning/) · [离线页面](index.html) · [实验设计与复现](SPATIAL.md) · [历史实验文档](HISTORICAL.md)
 
+## 动作注意力与遮挡
+
+首页展示四个匿名动作的 5×5 注意力与遮挡热图。切换红版、火红版和单张测试地图，可对照固定位置与随视觉内容变化的动态注意力。点击格子查看两种模型的权重和替换影响。选择单个初始化可检查平均热图是否掩盖了训练失败。
+
+五个初始化的位移准确率均值，红版固定 87.09%、动态 84.22%，火红版固定 82.56%、动态 82.49%。两个版本的动态平均权重峰值都与对应动作的相邻目标格吻合。动态机制没有带来平均准确率提升。详见[训练对照 CSV](results/attention.csv) 和[逐动作热图数据](results/attention.json)。
+
 ## 全图覆盖
 
-默认页比较完全匹配、视觉相似、视觉加环境三种策略。可切换版本、学习地点、步数和距离上限。点击布局方格查看逐格误判，勾选“只标出新增格”查看超出完全匹配范围的预测。[全部结果 CSV](results/world_comparison.csv)
+全图覆盖页比较完全匹配、视觉相似、视觉加环境三种策略。可切换版本、学习地点、步数和距离上限。点击布局方格查看逐格误判，勾选“只标出新增格”查看超出完全匹配范围的预测。[全部结果 CSV](results/world_comparison.csv)
 
 以火红版常青市的单次万步轨迹为例，距离上限为 20 时，三种策略在 309 个布局的覆盖率依次为 14.85%、55.82%、33.31%，覆盖格准确率依次为 98.39%、81.39%、92.48%。两种扩展方法在共同新增格上的准确率分别为 86.71% 和 87.67%。红版只统计 29 个有标定数据的区域。
 
@@ -31,8 +37,9 @@ python -m venv .venv
 .\.venv\Scripts\python -m spatial.seed_report
 .\.venv\Scripts\python -m spatial.world_eval
 .\.venv\Scripts\python -m spatial.world_report
+.\.venv\Scripts\python -m spatial.attention
 .\.venv\Scripts\python -m spatial.dashboard
-.\.venv\Scripts\python -m unittest test_spatial test_effects test_world
+.\.venv\Scripts\python -m unittest test_spatial test_effects test_world test_attention
 node test_dashboard.cjs
 ```
 

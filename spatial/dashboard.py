@@ -223,7 +223,9 @@ def build():
     seeds=json.loads(seed_path.read_text()) if seed_path.exists() else None
     world_path=ROOT/'results'/'world.json'
     world=json.loads(world_path.read_text()) if world_path.exists() else None
-    payload = json.dumps(dict(world=world,seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
+    attention_path=ROOT/'results'/'attention.json'
+    attention=json.loads(attention_path.read_text()) if attention_path.exists() else None
+    payload = json.dumps(dict(attention=attention,world=world,seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
                          ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     html = (ASSETS/'viewer.html').read_text(encoding='utf8')
     script = (ASSETS/'viewer.js').read_text(encoding='utf8')
@@ -232,6 +234,7 @@ def build():
     script = script.replace('/*EFFECTS*/',(ASSETS/'effects.js').read_text(encoding='utf8'))
     script = script.replace('/*SEEDS*/',(ASSETS/'seeds.js').read_text(encoding='utf8'))
     script = script.replace('/*WORLD*/',(ASSETS/'world.js').read_text(encoding='utf8'))
+    script = script.replace('/*ATTENTION*/',(ASSETS/'attention.js').read_text(encoding='utf8'))
     html = html.replace('/*SCRIPT*/',script)
     (ROOT/'index.html').write_text(html.replace('/*RECORDS*/',payload),encoding='utf8')
 

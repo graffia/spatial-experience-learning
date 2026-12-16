@@ -225,3 +225,43 @@ control('wd').value='poke';control('wd').onchange()
 control('wlimit').value=1;control('wlimit').onchange()
 assert.equal(exportWorld().length,1+6+29*3)
 
+const attCode=fs.readFileSync('spatial/attention.js','utf8')
+const attSummary=new Function(attCode+';return summarizeAttention')()
+for(const [domain,runs] of Object.entries(data.attention)){
+ assert.equal(Object.keys(runs).length,5)
+ for(const [seed,run] of Object.entries(runs)){
+  assert.equal(run.rows.length,4)
+  for(const [i,row] of run.rows.entries()){
+   const recorded=Object.values(data.sets[domain]).filter((_,j)=>i===0||i===j+1).flatMap(s=>s.rows)
+   assert.equal(row.count,recorded.length)
+   close(row.old_knn,recorded.filter(r=>r.motion[0]===r.actual).length/row.count)
+   for(const key of ['fixed','scene']){
+    assert.equal(run.curves[key].length,30)
+    const m=row[key]
+    close(m.accuracy,m.actions.reduce((n,r)=>n+r.accuracy*r.n,0)/row.count)
+    for(const a of m.actions){
+     assert.ok(Math.abs(a.weights.reduce((s,x)=>s+x,0)-1)<.00001)
+     for(const k of ['weights','spread','loss','drop','swapDrop','swapLoss']){
+      assert.equal(a[k].length,25)
+      assert.ok(a[k].every(Number.isFinite))
+     }
+    }
+   }
+  }
+ }
+ const actions=attSummary(Object.values(runs),0,'scene').actions
+ assert.deepEqual(actions.map(a=>a.weights.indexOf(Math.max(...a.weights))),[13,11,17,7])
+}
+const inputs={}
+const aid=id=>inputs[id]??={value:'',querySelectorAll:()=>[]}
+for(const [k,v] of Object.entries({Game:'poke',Region:'0',Seed:'all',Model:'scene',Weights:'weights',Mask:'swap',Metric:'Drop'}))aid('att'+k).value=v
+const attExport=new Function('DATA','$','options','pct','places','let exportRows;'+attCode+';openAttention();return ()=>exportRows')(data,aid,()=>{},x=>(100*x).toFixed(2),[])
+assert.match(aid('attScores').innerHTML,/84.22/)
+for(const game of ['poke','firered'])for(const key of ['fixed','scene'])for(const mask of ['mean','swap'])for(const metric of ['Drop','Loss']){
+ aid('attGame').value=game;aid('attModel').value=key;aid('attMask').value=mask;aid('attMetric').value=metric
+ aid('attGame').onchange()
+ assert.equal((aid('attCards').innerHTML.match(/data-cell/g)||[]).length,200)
+ assert.equal(attExport().length,201)
+ assert.doesNotMatch(aid('attCards').innerHTML,/undefined|NaN/)
+}
+console.log('Verified paired attention, original KNN, and all occlusion heatmaps')
