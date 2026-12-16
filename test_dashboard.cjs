@@ -265,3 +265,31 @@ for(const game of ['poke','firered'])for(const key of ['fixed','scene'])for(cons
  assert.doesNotMatch(aid('attCards').innerHTML,/undefined|NaN/)
 }
 console.log('Verified paired attention, original KNN, and all occlusion heatmaps')
+const navJs=fs.readFileSync('spatial/navigation.js','utf8')
+const navLib=new Function(navJs+';return {navBoard,navView}')()
+for(const [key,route] of Object.entries(data.navigation)){
+ const [domain,id]=key.split('_'),b=navLib.navBoard(data.sets[domain],id)
+ const counts=new Map()
+ const viewKey=p=>navLib.navView(b,p).join(',')
+ for(let y=0;y<b.h;y++)for(let x=0;x<b.w;x++){
+  const k=viewKey([y,x]);counts.set(k,(counts.get(k)||0)+1)
+ }
+ for(const run of Object.values(route.runs)){
+  assert.equal(run.trace.length,run.steps+1)
+  assert.equal(run.trace.filter(f=>f.collision).length,run.collisions)
+  for(const f of run.trace){
+   assert.equal(viewKey(f.actual),viewKey(f.estimate))
+   assert.equal(f.matches,counts.get(viewKey(f.actual)))
+  }
+ }
+}
+const navNodes={}
+const navEl=id=>navNodes[id]??={value:''}
+navEl('navGame').value='poke';navEl('navSeed').value='42';navEl('navRoute').value='0'
+const navRows=new Function('DATA','$','canvas','tiles','options','eq','pct','let timer,exportRows;'+navJs+';openNavigation();return ()=>exportRows')(data,navEl,()=>[ctx,400,500],()=>{},()=>{},(a,b)=>a.join()===b.join(),String)
+assert.match(navEl('navState').innerHTML,/到达终点/)
+navEl('navStart').onclick();navEl('navHit').onclick()
+assert.match(navEl('navState').innerHTML,/碰撞 1 次/)
+navEl('navGame').value='firered';navEl('navGame').onchange()
+assert.equal(navRows().length,259)
+console.log('Verified visual matches, navigation controls and collision replay')

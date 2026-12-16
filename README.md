@@ -2,9 +2,17 @@
 
 [在线 UI](https://graffia.github.io/spatial-experience-learning/) · [离线页面](index.html) · [实验设计与复现](SPATIAL.md) · [历史实验文档](HISTORICAL.md)
 
+## 小视野导航对比
+
+![红版与火红版的 5×5 视野导航同步回放，展示估计轨迹、实际位置和累计碰撞](results/navigation.gif)
+
+模型种子 42，两个版本按动作步数同步回放。红版用 241 步到达，碰撞 46 次。火红版用 257 步到达，碰撞 40 次。先到达的一方停在终点等待另一方。图中的通行底图只用于展示，局部视野用每格平均 RGB 表示。
+
+连续路线从 1 号道路南端经常青市，到 2 号道路最北可达格。五个模型均到达终点，红版平均碰撞 55.4 次，火红版 57.0 次。[打开交互回放](https://graffia.github.io/spatial-experience-learning/) · [查看原图](results/navigation.gif) · [实验统计](results/navigation.csv) · [逐步记录](results/navigation.json)
+
 ## 动作注意力与遮挡
 
-首页展示四个匿名动作的 5×5 注意力与遮挡热图。切换红版、火红版和单张测试地图，可对照固定位置与随视觉内容变化的动态注意力。点击格子查看两种模型的权重和替换影响。选择单个初始化可检查平均热图是否掩盖了训练失败。
+动作注意力页展示四个匿名动作的 5×5 注意力与遮挡热图。切换红版、火红版和单张测试地图，可对照固定位置与随视觉内容变化的动态注意力。点击格子查看两种模型的权重和替换影响。选择单个初始化可检查平均热图是否掩盖了训练失败。
 
 五个初始化的位移准确率均值，红版固定 87.09%、动态 84.22%，火红版固定 82.56%、动态 82.49%。两个版本的动态平均权重峰值都与对应动作的相邻目标格吻合。动态机制没有带来平均准确率提升。详见[训练对照 CSV](results/attention.csv) 和[逐动作热图数据](results/attention.json)。
 
@@ -38,8 +46,9 @@ python -m venv .venv
 .\.venv\Scripts\python -m spatial.world_eval
 .\.venv\Scripts\python -m spatial.world_report
 .\.venv\Scripts\python -m spatial.attention
+.\.venv\Scripts\python -m spatial.navigation
 .\.venv\Scripts\python -m spatial.dashboard
-.\.venv\Scripts\python -m unittest test_spatial test_effects test_world test_attention
+.\.venv\Scripts\python -m unittest test_spatial test_effects test_world test_attention test_navigation
 node test_dashboard.cjs
 ```
 
