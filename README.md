@@ -2,6 +2,14 @@
 
 [在线 UI](https://graffia.github.io/spatial-experience-learning/) · [离线页面](index.html) · [实验设计与复现](SPATIAL.md) · [历史实验文档](HISTORICAL.md)
 
+## 训练与迁移
+
+在离线页面切换目标版本，比较同版训练和另一版本零样本迁移。以尼比市随机采集的 2,000 次动作作为学习预算，分 12 个阶段评估全图。只有确信度严格超过 80% 的格子计入预测覆盖率。实测进度、覆盖格准确率与未实测上色格准确率分别报告。
+
+![视觉相似模型的同版与跨版预测覆盖变化](results/generalization.gif)
+
+[完整统计 CSV](results/generalization.csv) · [训练采集轨迹](results/training_coverage.gif)
+
 ## 小视野导航对比
 
 ![红版与火红版的 5×5 视野导航同步回放，展示估计轨迹、实际位置和累计碰撞](results/navigation.gif)
@@ -47,8 +55,11 @@ python -m venv .venv
 .\.venv\Scripts\python -m spatial.world_report
 .\.venv\Scripts\python -m spatial.attention
 .\.venv\Scripts\python -m spatial.navigation
+.\.venv\Scripts\python -m spatial.training_coverage
+.\.venv\Scripts\python -m spatial.generalization
+.\.venv\Scripts\python -m spatial.generalization_gif
 .\.venv\Scripts\python -m spatial.dashboard
-.\.venv\Scripts\python -m unittest test_spatial test_effects test_world test_attention test_navigation
+.\.venv\Scripts\python -m unittest test_spatial test_effects test_world test_attention test_navigation test_generalization
 node test_dashboard.cjs
 ```
 

@@ -39,3 +39,14 @@ class NavigationReplay(unittest.TestCase):
                 self.assertAlmostEqual(run['mae'],np.mean(errors))
                 if run['reached']:
                     self.assertGreaterEqual(t-collisions,route['shortest'])
+
+
+    def test_metric_boundaries(self):
+        from spatial.navigation import score_navigation
+        def row(target,p,collision):
+            return dict(estimate=[1,2],actual=[0,0],target=[0,target],predicted=p,collision=collision)
+        frames=[row(0,None,False),row(1,.3,True),row(1,.5,True),row(2,.7,False),row(3,.8,True)]
+        scores=score_navigation(frames)
+        self.assertEqual(scores,dict(action_error_rate=.5,unexpected_collisions=1,probes=2))
+        self.assertIsNone(frames[0]['action_error'])
+        self.assertEqual(frames[0]['location_error'],3)

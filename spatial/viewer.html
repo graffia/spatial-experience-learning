@@ -104,17 +104,40 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #navMap{height:clamp(510px,66vh,860px)}
 #navLocal{height:clamp(190px,30vh,320px)}
 #navState{line-height:1.95;background:#1c2733;padding:10px 12px;border-radius:8px}
+#navMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px;margin-top:8px}
+#navMetrics div{background:#1c2733;color:var(--sub);font-size:12px;padding:8px;border-radius:6px}
+#navMetrics b{color:var(--lime);font-size:16px}
+#navCoverage{margin:12px 0;font-size:13px;color:#c4d0e4}
+#navCoverage b{color:#5fe5f3}
+.navBar{height:6px;background:#2c394b;margin-top:7px;border-radius:4px;overflow:hidden}
+.navBar div{height:100%;background:#5fe5f3}
 #navSeek{width:100%;margin:14px 0}
 #navigation .row{gap:6px;margin:6px 0}
 #navigation select{max-width:100%}
 #navigation p{margin:10px 0}
 #navigation .duo article{min-width:0}
 #navigation .row span{color:#b9c7dc;font-size:12px}
+#training canvas{height:clamp(250px,44vh,520px)}
+#training .trCounts{display:flex;justify-content:space-between;font-size:13px}
+#training .trCounts b{font-size:19px}
+#trSeek{width:100%;margin:14px 0}
+#training p{margin:10px 0}
+#general .duo article{min-width:0}
+#general .genMap{height:clamp(335px,48vh,680px);image-rendering:pixelated;cursor:zoom-in}
+#general .genChart{height:175px;cursor:crosshair}
+#general .row{margin:10px 0}
+#general select{max-width:100%}
+#general .genStat{font-size:13px;line-height:1.8}
+#general .genStat b{font-size:19px}
+#general .genKeys{font-size:13px;color:#c5d4e6}
+#genSeek{flex:1;min-width:150px}
+#general p{margin:8px 0}
+#general td{padding:6px}
 </style></head><body>
 <header><svg width="34" height="34" viewBox="0 0 32 32" fill="#b5f46b"><path d="M13 1h6v5h-2v3h10v4h4v13h-4v4H5v-4H1V13h4V9h10V6h-2z"/><path fill="#101620" d="M6 13h20v12H6z"/><path d="M10 16h3v6h-3zm9 0h3v6h-3z"/></svg><h1>空间探索台</h1><small>RED × FIRERED</small>
-<nav><button data-tab="navigation">小视野导航</button><button data-tab="attention">动作注意力</button><button data-tab="world">全图覆盖</button><button data-tab="seeds">多种子对照</button><button data-tab="long">万步探索</button><button data-tab="feedback">反馈实验</button><button data-tab="effects">视觉 × 动作</button><button data-tab="compare">红 × 火红</button><button data-tab="embed">图块聚类</button><button data-tab="motion">空间预测</button><button data-tab="paired">相同视野定位</button><button data-tab="archive">旧版地图探索</button></nav>
+<nav><button data-tab="general">训练与迁移</button><button data-tab="training">采集轨迹</button><button data-tab="navigation">小视野导航</button><button data-tab="attention">动作注意力</button><button data-tab="world">全图覆盖</button><button data-tab="seeds">多种子对照</button><button data-tab="long">万步探索</button><button data-tab="feedback">反馈实验</button><button data-tab="effects">视觉 × 动作</button><button data-tab="compare">红 × 火红</button><button data-tab="embed">图块聚类</button><button data-tab="motion">空间预测</button><button data-tab="paired">相同视野定位</button><button data-tab="archive">旧版地图探索</button></nav>
 <button class="right" id="download">↓ 导出 CSV</button></header>
-<main><div id="navigation" hidden></div><div id="attention" hidden></div><div id="world" hidden></div><div id="seeds" hidden></div><div id="effects" hidden></div><div id="long" hidden></div><div id="embed" hidden></div><section id="compare" class="pad" hidden></section><div id="lab"><section>
+<main><div id="general" hidden></div><div id="training" hidden></div><div id="navigation" hidden></div><div id="attention" hidden></div><div id="world" hidden></div><div id="seeds" hidden></div><div id="effects" hidden></div><div id="long" hidden></div><div id="embed" hidden></div><section id="compare" class="pad" hidden></section><div id="lab"><section>
 <div class="controls"><select id="domain" aria-label="环境"><option value="poke">宝可梦红</option><option value="firered">宝可梦火红</option></select><select id="region" aria-label="地图"></select><select id="episode" aria-label="回合"></select><button id="pair" hidden>同一步切换 A/B</button><button id="diff" class="right">下一处分歧 ↗</button></div>
 <div id="stage"><canvas id="map"></canvas><div class="floating"><button id="fit">全图</button><button id="follow">跟随</button><button id="minus">−</button><button id="plus">＋</button></div></div>
 <div class="legend" id="legend"></div>

@@ -293,3 +293,90 @@ assert.match(navEl('navState').innerHTML,/碰撞 1 次/)
 navEl('navGame').value='firered';navEl('navGame').onchange()
 assert.equal(navRows().length,259)
 console.log('Verified visual matches, navigation controls and collision replay')
+const coverageLib=new Function(navJs+';return navCoverage')()
+for(const [key,route] of Object.entries(data.navigation)){
+ const [d,id]=key.split('_'),board=navLib.navBoard(data.sets[d],id)
+ for(const [seed,run] of Object.entries(route.runs)){
+  const {frames,first,total}=coverageLib(board,run.trace)
+  assert.equal(total,+id?board.w*board.h:d==='poke'?3600:4800)
+  for(const i of [0,1,run.steps,Math.floor(run.steps/2),0]){
+   assert.equal(frames[i].seen,first.filter(t=>t>=0&&t<=i).length)
+   assert.ok(frames[i].seen>=frames[i].walked)
+  }
+  run.trace.forEach((r,i)=>{if(r.collision)assert.deepEqual(frames[i],frames[i-1])})
+  if(+id===0&&seed==='42')assert.deepEqual(frames.at(-1),d==='poke'?{seen:817,walked:178}:{seen:900,walked:189})
+ }
+}
+navEl('navFog').checked=true
+navEl('navStart').onclick()
+assert.match(navEl('navCoverage').innerHTML,/15 \/ 4800/)
+navEl('navEnd').onclick()
+assert.match(navEl('navCoverage').innerHTML,/900 \/ 4800/)
+assert.equal(navRows().at(-1).at(-2),900/4800)
+console.log('Verified 40 coverage timelines, rewind and CSV')
+for(const m of Object.values(data.training)){
+ assert.equal(m.frames.length,2001)
+ assert.equal(m.frames.at(-1)[1],67)
+ const seen=new Set(),visited=new Set()
+ for(const [t,[pos,ep,a,start,hits,v,tries,feet]] of m.frames.entries()){
+  for(const p of start===null?[pos]:[start,pos]){
+   visited.add(p)
+   const y=Math.floor(p/m.w),x=p%m.w
+   for(let r=Math.max(0,y-2);r<=Math.min(m.h-1,y+2);r++)
+    for(let c=Math.max(0,x-2);c<=Math.min(m.w-1,x+2);c++)seen.add(r*m.w+c)
+  }
+  assert.equal(v,seen.size)
+  assert.equal(feet,visited.size)
+  assert.equal(tries,m.first[1].filter(n=>n<=t).length)
+ }
+}
+const trJs=fs.readFileSync('spatial/training.js','utf8')
+const trExport=new Function('DATA','$','canvas','tiles','drawAgent','pct','editions','let timer,exportRows;'+trJs+';openTraining();return ()=>exportRows')(data,navEl,()=>[ctx,480,400],()=>{},()=>{},String,{},)
+navEl('trReset').onclick()
+assert.equal(navEl('trSeek').value,31)
+navEl('trLast').onclick()
+assert.match(navEl('trCountpoke').innerHTML,/1097/)
+assert.equal(trExport().length,4003)
+console.log('Verified training replay across both maps and all resets')
+const genCode=fs.readFileSync('spatial/generalization.js','utf8')
+const {genDecode,genLayout}=new Function(genCode+';return {genDecode,genLayout}')()
+const g=data.general
+const csvGen=fs.readFileSync('results/generalization.csv','utf8').trim().split(/\r?\n/).slice(1)
+assert.equal(csvGen.length,240)
+for(const target of ['poke','firered']){
+ const regions=data.world[target].regions
+ const layout=genLayout(regions,target==='poke'?g.zones:null)
+ const truth=regions.map(r=>r.truth).join('')
+ assert.equal(layout.total,truth.length)
+ const sourceBox=layout.boxes[g.maps[target].source]
+ assert.equal(regions[sourceBox.i].name,'PewterCity')
+ for(const r of regions)for(const tile of r.grid)if(tile>=0)assert.ok(Number.isInteger(g.maps[target].atlas[tile]))
+ for(const source of ['poke','firered'])for(const [j,t] of g.steps.entries())for(const [k,method] of g.methods.entries()){
+  const record=g.runs[source+'_'+target][j][k],z=genDecode(record,truth.length)
+  let seen=0,correct=0,held=0,hit=0,falsePass=0
+  for(let i=0;i<z.length;i++){
+   if(!z[i])continue
+   const ok=(z[i]===1)===(truth[i]==='1')
+   seen++;correct+=+ok;falsePass+=+(z[i]===1&&!ok)
+   const idx=i-sourceBox.start
+   if(source!==target||idx<0||idx>=sourceBox.w*sourceBox.h||data.training[target].first[1][idx]>t){held++;hit+=+ok}
+  }
+  assert.deepEqual(record.slice(0,5),[seen,seen?correct/seen:null,held,held?hit/held:null,falsePass])
+  if(!t)assert.equal(seen,0)
+  const row=csvGen.find(x=>x.startsWith([source,target,t,method,''].join(','))).split(',')
+  assert.equal(+row[5],source===target?data.training[source].frames[t][6]:0)
+  close(+row[11],seen/truth.length)
+ }
+}
+const ge={}
+function ged(id){return ge[id]??={id,value:''}}
+ged('genTarget').value='poke';ged('genSeek').value='11';ged('genLayer').value='prediction'
+const genRows=new Function('DATA','$','canvas','tiles','document','options','editions','pct','let timer,exportRows;'+genCode+';openGeneral();return ()=>exportRows')(data,ged,()=>[ctx,500,400],()=>{},{createElement:()=>({getContext:()=>ctx})},()=>{},{poke:'红版',firered:'火红版'},x=>(100*x).toFixed(2))
+assert.equal(genRows().length,241)
+assert.match(ged('gl1').textContent,/416 .*1 种图块/)
+ged('genTarget').value='firered';ged('genTarget').onchange()
+assert.match(ged('gl1').textContent,/4497 .*51 种图块/)
+ged('genSeek').value='0';ged('genSeek').oninput()
+assert.match(ged('gs1').innerHTML,/上色准确率 —/)
+ged('genArea').value='1';ged('genArea').onchange()
+console.log('Verified 240 overlays, held-out accuracy and transfer controls')

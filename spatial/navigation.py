@@ -217,15 +217,42 @@ def run():
                 rec=trial(env,start,goal,moves,net.eval())
                 route['runs'][seed]=rec
                 print(domain,region,seed,route['shortest'],rec['steps'],rec['collisions'],rec['accuracy'],rec['reached'],flush=True)
+    save_results(results)
+
+
+def score_navigation(trace):
+    """Use pre-action probabilities. A probe is a first attempt with uncertain movement."""
+    known={tuple(trace[0]['actual'])}
+    actions=trace[1:]
+    for i,row in enumerate(trace):
+        row['location_error']=sum(abs(x-y) for x,y in zip(row['estimate'],row['actual']))
+        if not i:
+            row['action_error']=row['unexpected']=row['probe']=None
+            continue
+        p=row['predicted']
+        target=tuple(row['target'])
+        row['action_error']=(p>=.5)==row['collision']
+        row['unexpected']=p>=.8 and row['collision']
+        row['probe']=target not in known and .3<=p<=.7
+        known.add(target)
+    return dict(action_error_rate=sum(r['action_error'] for r in actions)/len(actions) if actions else None,
+                unexpected_collisions=sum(r['unexpected'] for r in actions),
+                probes=sum(r['probe'] for r in actions))
+
+
+def save_results(results):
+    for route in results.values():
+        for record in route['runs'].values():
+            record.update(score_navigation(record['trace']))
     dest=ROOT/'results'
     dest.mkdir(exist_ok=True)
     (dest/'navigation.json').write_text(json.dumps(results,separators=(',',':')))
     with (dest/'navigation.csv').open('w',newline='') as f:
         writer=csv.writer(f)
-        writer.writerow('route seed shortest steps collisions reached accuracy mae'.split())
+        writer.writerow('route seed shortest steps collisions reached accuracy mae action_error_rate unexpected_collisions probes'.split())
         for key,r in results.items():
             for seed,v in r['runs'].items():
-                writer.writerow([key,seed,r['shortest'],*[v[k] for k in ('steps','collisions','reached','accuracy','mae')]])
+                writer.writerow([key,seed,r['shortest'],*[v[k] for k in ('steps','collisions','reached','accuracy','mae','action_error_rate','unexpected_collisions','probes')]])
 
 
 if __name__=='__main__':

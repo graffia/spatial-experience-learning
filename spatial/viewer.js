@@ -177,6 +177,10 @@ function init(t){
  $('world').hidden=tab!=='world'
  $('attention').hidden=tab!=='attention'
  $('navigation').hidden=tab!=='navigation'
+ $('training').hidden=tab!=='training'
+ $('general').hidden=tab!=='general'
+ if(tab==='general'){openGeneral();return}
+ if(tab==='training'){openTraining();return}
  if(tab==='navigation'){openNavigation();return}
  if(tab==='attention'){openAttention();return}
  if(tab==='world'){openWorld();return}
@@ -382,6 +386,8 @@ function archive(){
 /*WORLD*/
 /*ATTENTION*/
 /*NAVIGATION*/
+/*TRAINING*/
+/*GENERAL*/
 /*SEEDS*/
 /*EMBEDDING*/
 /*EFFECTS*/
@@ -420,7 +426,7 @@ $('download').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+exportRows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
  a.download='comparison-'+tab+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-window.onresize=()=>{if(tab==='navigation'){redrawNav();return}if(tab==='attention'||tab==='world')return;if(tab==='seeds')drawSeeds();else if(tab==='long'||tab==='feedback')drawLong();else if(tab==='embed')drawSpace();else if(tab==='compare')drawCompare();else if(rows&&tab!=='archive'&&tab!=='effects'){map();chart()}}
-atlas.onload=()=>init(DATA.navigation?'navigation':DATA.attention?'attention':DATA.world?'world':DATA.seeds?'seeds':Object.keys(DATA.long).length?'long':'compare')
+window.onresize=()=>{if(tab==='general'){redrawGeneral();return}if(tab==='training'){redrawTraining();return}if(tab==='navigation'){redrawNav();return}if(tab==='attention'||tab==='world')return;if(tab==='seeds')drawSeeds();else if(tab==='long'||tab==='feedback')drawLong();else if(tab==='embed')drawSpace();else if(tab==='compare')drawCompare();else if(rows&&tab!=='archive'&&tab!=='effects'){map();chart()}}
+atlas.onload=()=>init(DATA.general?'general':DATA.training?'training':DATA.navigation?'navigation':DATA.attention?'attention':DATA.world?'world':DATA.seeds?'seeds':Object.keys(DATA.long).length?'long':'compare')
 atlas.src='data:image/png;base64,'+DATA.atlas
 })()

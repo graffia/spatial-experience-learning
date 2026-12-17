@@ -227,7 +227,26 @@ def build():
     attention=json.loads(attention_path.read_text()) if attention_path.exists() else None
     navigation_path=ROOT/'results'/'navigation.json'
     navigation=json.loads(navigation_path.read_text()) if navigation_path.exists() else None
-    payload = json.dumps(dict(navigation=navigation,attention=attention,world=world,seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
+    training_path=ROOT/'results'/'training_coverage.json'
+    training=json.loads(training_path.read_text()) if training_path.exists() else None
+    for domain,info in (training or {}).items():
+        with np.load(OUT/'versions'/domain/'experience.npz') as saved:
+            info['map']=atlas.encode(saved['initial'])
+    general_path=ROOT/'results'/'generalization.json'
+    general=json.loads(general_path.read_text()) if general_path.exists() else None
+    if general:
+        from .world_eval import red,layouts
+        for d,loader in [('poke',red),('firered',layouts)]:
+            mapping={}
+            for r,(name,(board,_,bad)) in zip(world[d]['regions'],loader(),strict=True):
+                assert name==r['name']
+                ids=atlas.encode(board)
+                for i,j in zip(r['grid'],ids):
+                    if i>=0 and mapping.setdefault(i,j)!=j:
+                        raise ValueError('Global texture mismatch')
+            general['maps'][d]['atlas']=mapping
+        general['zones']=json.loads((ROOT.parent/'poke'/'zones.json').read_text())
+    payload = json.dumps(dict(general=general,training=training,navigation=navigation,attention=attention,world=world,seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
                          ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     html = (ASSETS/'viewer.html').read_text(encoding='utf8')
     script = (ASSETS/'viewer.js').read_text(encoding='utf8')
@@ -238,6 +257,8 @@ def build():
     script = script.replace('/*WORLD*/',(ASSETS/'world.js').read_text(encoding='utf8'))
     script = script.replace('/*ATTENTION*/',(ASSETS/'attention.js').read_text(encoding='utf8'))
     script = script.replace('/*NAVIGATION*/',(ASSETS/'navigation.js').read_text(encoding='utf8'))
+    script = script.replace('/*TRAINING*/',(ASSETS/'training.js').read_text(encoding='utf8'))
+    script = script.replace('/*GENERAL*/',(ASSETS/'generalization.js').read_text(encoding='utf8'))
     html = html.replace('/*SCRIPT*/',script)
     (ROOT/'index.html').write_text(html.replace('/*RECORDS*/',payload),encoding='utf8')
 
