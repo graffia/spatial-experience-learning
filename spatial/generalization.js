@@ -24,23 +24,23 @@ let redrawGeneral=()=>{}
 function openGeneral(){
  const el=$('general'),g=DATA.general
  if(!g){el.textContent='请运行 python -m spatial.generalization 后重建页面';return}
- const methods=['完全匹配','去方向纹理','视觉相似','视觉＋环境','动作条件注意力']
+ const methods=g.methods.map(key=>({exact:'完全匹配',invariant:'去方向纹理',texture:'视觉相似',context:'旧对照 · 目标格 3×3',attention:'注意力直接预测',uniform_context:'智能体 · 周围 24 格等权',learned_context:'智能体 · 屏蔽脚下的注意力',scene_context:'智能体 · 5×5 注意力检索'})[key])
  const keys=['poke','firered'],fmt=v=>v==null?'—':pct(v),last=g.steps.length-1
  el.innerHTML=`<section class="pad">
  <div class="row"><h2>随机探索 · 全图预测与双向迁移</h2>
  <label>目标地图 <select id="genTarget"><option value="poke">红版</option><option value="firered">火红版</option></select></label>
  <select id="genModel" aria-label="预测方法"></select>
  <select id="genLayer" aria-label="图层"><option value="prediction">预测上色</option><option value="error">仅看误判</option><option value="tested">实测进度</option><option value="base">原图</option></select></div>
- <p id="genIntro"></p>
+ <p id="genIntro"></p><p id="genExplain"></p>
  <div class="row"><button id="genPlay">▶ 回放</button><button id="genPrev">上个阶段</button><input id="genSeek" type="range" min="0" max="${last}" value="${last}" aria-label="经验采集动作数"><button id="genNext">下个阶段</button><strong id="genTime"></strong></div>
  <div class="row"><div id="genLegend" class="genKeys"></div><select id="genArea" aria-label="查看布局"></select></div>
- <div class="duo">${[0,1].map(j=>'<article><h2 id="gh'+j+'"></h2><div class="genStat" id="gs'+j+'"></div><canvas class="genMap" id="gm'+j+'"></canvas><p id="gl'+j+'"></p></article>').join('')}</div>
+ <div class="duo">${[0,1].map(j=>'<article><h2 id="gh'+j+'"></h2><div class="genStat" id="gs'+j+'"></div><div id="gw'+j+'"></div><canvas class="genMap"  id="gm'+j+'"></canvas><p id="gl'+j+'"></p></article>').join('')}</div>
  <div class="row"><h2>随采集动作数变化</h2><span style="color:#b5f46b">━ 同版</span><span style="color:#ffae63">━ 跨版零样本</span></div>
  <div class="duo"><article><h2>全图预测覆盖率</h2><canvas class="genChart" id="gc0"></canvas></article><article><h2>未实测上色格准确率</h2><canvas class="genChart" id="gc1"></canvas></article></div>
- <h2>两个目标版本 · 五种方法</h2><div id="genTable" class="scroll"></div>
+ <h2>两个目标版本 · 各方法对比</h2><div id="genTable" class="scroll"></div>
  <p>覆盖率 = 高确信度上色格数 ÷ 目标版全部格子。上色准确率只在已上色格中计算。未实测指该次训练未尝试进入的格子，包含不可达区域。跨版不读取目标版经验，实测数为 0。无上色样本时准确率显示为 —。</p>
  <p>随机动作沿用尼比市采集记录，每 30 次重新出生。时间轴包括碰撞。每个阶段只使用截至当时的经验。分数没有独立校准，方法间相同阈值不代表相同可靠性。点击地图可放大单区，再次点击返回全图。</p></section>`
- options('genModel',methods.map((m,i)=>[i,m]));$('genModel').value='2'
+ options('genModel',methods.map((m,i)=>[i,m]));$('genModel').value=String(g.methods.indexOf('scene_context'))
  let target,regions,layout,sources,base,area
  const get=(s,d,j,k)=>g.runs[s+'_'+d][j][k]
  const total=d=>DATA.world[d].regions.reduce((s,r)=>s+r.grid.length,0)
@@ -102,10 +102,14 @@ function openGeneral(){
  }
  function draw(){
   const j=+$('genSeek').value,t=g.steps[j],k=+$('genModel').value,layer=$('genLayer').value
+  const mode=g.methods[k],weights=mode==='scene_context'?g.scene_weights:mode==='learned_context'?g.movement_weights:null
+  $('genExplain').textContent=weights?'按当前视野和动作学习权重，只比较相同动作执行前的 5×5 视野。白框标出智能体位置。下图为全图去重视野的平均权重（%），实际检索逐视野计算。':mode==='uniform_context'?'以智能体为中心，脚下以外的 24 格等权，只比较相同动作。':mode==='context'?'历史对照，目标格占 70%，周围八格共占 30%。':''
   $('genTime').textContent=t+' / 2,000 次动作'
   $('genLegend').innerHTML=({prediction:'<b style="color:#5bb1ff">■ 预测可走</b>　<b style="color:#ff7575">■ 预测受阻</b>　确信度严格大于 80% 才上色，其余保留原图',error:'蓝色 · 障碍判为通路　红色 · 通路判为障碍',tested:'绿色 · 已尝试进入（含碰撞），跨版无目标实测',base:'未叠加预测的原图'})[layer]
   sources.forEach((source,p)=>{
    const r=get(source,target,j,k),n=layout.total,count=tested(source,target,j)
+   const heat=weights?.[source+'_'+target]?.[j]
+   $('gw'+p).innerHTML=heat?'<div style="display:flex;gap:10px;flex-wrap:wrap">'+heat.map((a,i)=>a?'<div>动作 '+'ABCD'[i]+'<div style="display:grid;grid-template-columns:repeat(5,28px);font:10px/23px monospace;text-align:center">'+a.map((v,b)=>'<span style="background:rgba(35,151,114,'+Math.sqrt(v)+');'+(b===12?'outline:1px solid white;':'')+'" title="'+(v*100).toFixed(4)+'%">'+(100*v).toFixed(v>=.1?0:1)+'</span>').join('')+'</div></div>':'').join('')+'</div>':''
    $('gh'+p).textContent=(p?'跨版零样本':'同版基线')+'　'+editions[source]+' → '+editions[target]
    $('gs'+p).innerHTML='<b style="color:'+(p?'#ffae63':'#b5f46b')+'">预测覆盖 '+pct(r[0]/n)+'</b>　上色准确率 '+fmt(r[1])+'<br>实测 '+count+' 格 ('+pct(count/n)+')　上色 '+r[0]+' 格　未实测准确率 '+fmt(r[3])
    const values=genDecode(r,n),el=$('gm'+p),[c,w,h]=canvas(el.id)
@@ -141,7 +145,7 @@ function openGeneral(){
    }
   })
   graph(0,j,k);graph(1,j,k)
-  $('genTable').innerHTML='<table><tr>'+columns.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+lines(j).map((r,i)=>'<tr'+(r[1]===methods[k]&&keys[Math.floor(i/10)]===target?' style="background:#243748"':'')+'>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
+  $('genTable').innerHTML='<table><tr>'+columns.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+lines(j).map((r,i)=>'<tr'+(r[1]===methods[k]&&keys[Math.floor(i/(2*methods.length))]===target?' style="background:#243748"':'')+'>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
  }
  redrawGeneral=draw
  $('genModel').onchange=$('genLayer').onchange=draw

@@ -11,13 +11,13 @@ def offset_views(array, dy, dx):
     return array[max(0,dy):min(h,h+dy),max(0,dx):min(w,w+dx)]
 
 
-def alignment(before, after):
+def alignment(before, after, shifts=SHIFTS):
     # Compare the same world region in the two moving viewports.
     matches = (before==after).all(axis=(2,3,4))
     if matches.all():
-        return np.array([1. if shift==(0,0) else 0. for shift in SHIFTS])
+        return np.array([1. if shift==(0,0) else 0. for shift in shifts])
     costs = []
-    for dy,dx in SHIFTS:
+    for dy,dx in shifts:
         a = offset_views(before,dy,dx)
         b = offset_views(after,-dy,-dx)
         costs.append(np.any(a!=b,axis=(2,3,4)).mean())
@@ -36,7 +36,8 @@ def normalize(x):
 
 
 class Belief:
-    def __init__(self, initial, observation):
+    def __init__(self, initial, observation, shifts=SHIFTS):
+        self.shifts = shifts
         # Lossless RGB dictionary, local to this episode. No semantic IDs.
         self.codes = {}
         self.map = self.encode(initial)
@@ -58,13 +59,13 @@ class Belief:
         return np.exp(-1.5*(mismatch-mismatch.min()))
 
     def predict(self, prior):
-        self.paths = np.stack([shift(self.belief,*s) for s in SHIFTS])
+        self.paths = np.stack([shift(self.belief,*s) for s in self.shifts])
         return normalize(np.einsum('i,ijk->jk',prior,self.paths))
 
     def update(self, before, after, prior):
         like = self.likelihood(after)
         self.single = normalize(self.likelihood(after,static=True))
-        evidence = alignment(before,after)
+        evidence = alignment(before,after,self.shifts)
         # Allow visual evidence to override mistaken action priors.
         joint = self.paths * like * ((.9*prior+.1/len(prior))*evidence)[:,None,None]
         joint += 1e-5 * like * evidence[:,None,None] / like.size

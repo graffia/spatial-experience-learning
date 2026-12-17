@@ -246,7 +246,11 @@ def build():
                         raise ValueError('Global texture mismatch')
             general['maps'][d]['atlas']=mapping
         general['zones']=json.loads((ROOT.parent/'poke'/'zones.json').read_text())
-    payload = json.dumps(dict(general=general,training=training,navigation=navigation,attention=attention,world=world,seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
+    probe_path=ROOT/"results"/"entry"/"probes.json"
+    probes=json.loads(probe_path.read_bytes()) if probe_path.exists() else None
+    terrain_path=probe_path.with_name("directional.json")
+    directional=json.loads(terrain_path.read_bytes()) if terrain_path.exists() else None
+    payload = json.dumps(dict(directional=directional,probes=probes,general=general,training=training,navigation=navigation,attention=attention,world=world,seeds=seeds,sets=sets,atlas=atlas.png(),old=old,priors=motion_controls(sets),effects=learn(sets,OUT/'versions'),embedding=embedding,long=long_data(sets),feedback=long_data(sets,'feedback')),
                          ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     html = (ASSETS/'viewer.html').read_text(encoding='utf8')
     script = (ASSETS/'viewer.js').read_text(encoding='utf8')
@@ -259,6 +263,7 @@ def build():
     script = script.replace('/*NAVIGATION*/',(ASSETS/'navigation.js').read_text(encoding='utf8'))
     script = script.replace('/*TRAINING*/',(ASSETS/'training.js').read_text(encoding='utf8'))
     script = script.replace('/*GENERAL*/',(ASSETS/'generalization.js').read_text(encoding='utf8'))
+    script = script.replace('/*PROBES*/',(ASSETS/'entry_probes.js').read_text(encoding='utf8'))
     html = html.replace('/*SCRIPT*/',script)
     (ROOT/'index.html').write_text(html.replace('/*RECORDS*/',payload),encoding='utf8')
 

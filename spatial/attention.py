@@ -18,6 +18,7 @@ DOMAINS=('poke','firered')
 
 class SceneAttention(LocalNet):
     """Add a content-dependent key to the old learned spatial keys."""
+    exclude_origin=False
     def __init__(self):
         super().__init__()
         self.key=nn.Sequential(nn.Linear(24,16),nn.Tanh(),nn.Linear(16,16,bias=False))
@@ -27,9 +28,16 @@ class SceneAttention(LocalNet):
         q=self.action(a)
         values=self.tile(x)
         logits=q@self.position.T+(q[:,None,:]*self.key(values)).sum(2)
+        if self.exclude_origin:
+            logits[:,12]=-torch.inf
         weights=logits.softmax(-1)
         pooled=(values*weights[:,:,None]).sum(1)
         return self.out(torch.cat([pooled,q],1)),weights
+
+
+class MovementAttention(SceneAttention):
+    """Agent-centered 5x5 field. Exclude the occupied cell before softmax."""
+    exclude_origin=True
 
 
 def train(folder,model,seed,train_data,device,digest,reuse):

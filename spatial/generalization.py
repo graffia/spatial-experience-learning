@@ -9,7 +9,7 @@ os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG',':4096:8')
 import numpy as np
 import torch
 from scipy.spatial.distance import cdist
-from .attention import train, SceneAttention, OUT, DOMAINS
+from .attention import train, SceneAttention, MovementAttention, OUT, DOMAINS
 from .belief import SHIFTS
 from .learner import features
 from .embeddings import texture
@@ -18,7 +18,7 @@ from .sensors import ROOT
 
 DEST=ROOT/'results'
 STEPS=[0,50,100,200,300,500,750,1000,1250,1500,1750,2000]
-METHODS=['exact','invariant','texture','context','attention']
+METHODS=['exact','invariant','texture','context','attention','uniform_context','learned_context','scene_context']
 
 
 def overlay(p):
@@ -94,16 +94,18 @@ def experience(domain,vocab,training):
     frames=training[domain]['frames']
     first=set(training[domain]['first'][1])
     refs=[]
+    origins=[]
     for t,action in enumerate(a,1):
         assert frames[t][2]==action
         if t not in first:
             continue
         dy,dx=moves[action]
+        origins.append([vocab[tile.tobytes()] for tile in before[t-1].reshape(-1,16,16,3)])
         patch=before[t-1,1+dy:4+dy,1+dx:4+dx]
         ids=[vocab[tile.tobytes()] for tile in patch.reshape(-1,16,16,3)]
         passed=int(frames[t][4]==frames[t-1][4])
         refs.append([t,passed,*ids])
-    return np.array(refs),moves,(features(before),a,posterior)
+    return np.array(refs),moves,(features(before),a,posterior),np.asarray(origins)
 
 
 def make_kernel(tiles,refs):
@@ -134,8 +136,12 @@ def prepare_context(world,refs,dist,used,device):
 def weighted(k,y):
     # Seven strongest individual contacts. Low support shrinks back to p=.5.
     k=k[:,:len(y)]
+    return votes(k,y).cpu().numpy()
+
+
+def votes(k,y):
     v,i=k.topk(min(7,len(y)),dim=1)
-    return ((1+(v*y[i]).sum(1))/(2+v.sum(1))).cpu().numpy()
+    return ((1+(v*y[i]).sum(1))/(2+v.sum(1)))
 
 
 @torch.no_grad()
@@ -157,6 +163,10 @@ def neural(net,m,moves,rgb,device):
             out.append((z[:,SHIFTS.index(move)]-z[:,4]).sigmoid())
         result.append(torch.stack(out,1).cpu().numpy())
     raw=np.vstack(result)
+    return destination_mean(raw,m,moves)
+
+
+def destination_mean(raw,m,moves):
     p=np.zeros(len(raw))
     n=np.zeros(len(raw))
     start=0
@@ -171,6 +181,59 @@ def neural(net,m,moves,rgb,device):
             n[dest]+=1
         start=end
     return np.divide(p,n,out=np.full(len(n),.5),where=n>0)
+
+
+def origin_queries(m):
+    views,lookup=np.unique(m['view'],axis=0,return_inverse=True)
+    return views,lookup.ravel()
+
+
+@torch.no_grad()
+def movement_knn(net,scene,queries,m,moves,rgb,dist,columns,actions,labels):
+    """Compare aligned pre-action views for the same anonymous action."""
+    views,lookup=queries
+    device=dist.device
+    images=torch.as_tensor(rgb,device=device)
+    result=torch.full((len(views),4,3),.5,device=device)
+    means=[]
+    masked_means=[]
+    for a in range(4):
+        ids=np.flatnonzero(actions==a)
+        if not len(ids):
+            means.append(None)
+            masked_means.append(None)
+            continue
+        ref=columns[ids]
+        y=labels[ids]
+        total=torch.zeros(25,device=device,dtype=torch.float64)
+        masked_total=torch.zeros_like(total)
+        count=0
+        for start in range(0,len(views),4096):
+            q=torch.as_tensor(views[start:start+4096],device=device,dtype=torch.long)
+            act=torch.full((len(q),),a,device=device,dtype=torch.long)
+            _,masked=net(images[q],act)
+            _,weights=scene(images[q],act)
+            valid=(q>=0).all(1)
+            masked_total+=masked[valid].sum(0,dtype=torch.float64)
+            total+=weights[valid].sum(0,dtype=torch.float64)
+            count+=int(valid.sum())
+            learned=torch.zeros((len(q),len(ref)),device=device)
+            uniform=torch.zeros_like(learned)
+            restricted=torch.zeros_like(learned)
+            for j in range(25):
+                delta=dist[q[:,j,None],ref[:,j]]
+                learned.addcmul_(delta,weights[:,j,None])
+                if j==12:
+                    continue
+                restricted.addcmul_(delta,masked[:,j,None])
+                uniform.add_(delta,alpha=1/24)
+            for k,d in enumerate((uniform,restricted,learned)):
+                kernel=d.div_(.20).square_().neg_().exp_()
+                result[start:start+len(q),a,k]=votes(kernel,y)
+        means.append((total/count).tolist())
+        masked_means.append((masked_total/count).tolist())
+    raw=result.cpu().numpy()[lookup]
+    return [destination_mean(raw[:,:,k],m,moves) for k in range(3)],means,masked_means
 
 
 def score(z,truth,unknown):
@@ -195,20 +258,29 @@ def run():
     for domain,m in worlds.items():
         colors=tiles.mean((1,2)).astype('u1')
         payload['maps'][domain]=dict(source=m['source'],colors=base64.b64encode(colors[m['tile']].tobytes()).decode())
+    queries={d:origin_queries(m) for d,m in worlds.items()}
+    payload["scene_weights"]={}
+    payload["movement_weights"]={}
     rows=[]
     for source in DOMAINS:
-        refs,moves,inputs=experience(source,bank,training)
+        refs,moves,inputs,origins=experience(source,bank,training)
         dist,used,rgb=make_kernel(tiles,refs[:,2:])
+        full_dist,full_used,_=make_kernel(tiles,origins)
+        distances=torch.as_tensor(full_dist,device=device)
+        columns=torch.as_tensor(np.searchsorted(full_used,origins),device=device)
         tex=torch.as_tensor(np.exp(-(dist[:,np.searchsorted(used,refs[:,6])]/.20)**2),device=device)
         ctx={d:prepare_context(m,refs[:,2:],dist,used,device) for d,m in worlds.items()}
         for target in DOMAINS:
             payload['runs'][source+'_'+target]=[]
+            payload['scene_weights'][source+'_'+target]=[None]
+            payload['movement_weights'][source+'_'+target]=[None]
         for t in STEPS:
             print(source,t,flush=True)
             if t:
                 td=tuple(torch.as_tensor(v[:t],device=device) for v in inputs)
                 with tempfile.TemporaryDirectory(dir=OUT) as tmp:
                     net,_=train(Path(tmp),SceneAttention,42,td,device,str(t),False)
+                    movement,_=train(Path(tmp),MovementAttention,42,td,device,str(t),False)
                 prefix=refs[refs[:,0]<=t]
                 ids,y=prefix[:,6],prefix[:,1]
                 count=np.bincount(ids,minlength=len(tiles))
@@ -225,6 +297,11 @@ def run():
                     k,lookup,valid=ctx[target]
                     context=np.where(valid,weighted(k,labels),.5)[lookup]
                     probs=[exact[grid],inv[grid],visual[grid],context,neural(net,m,moves,rgb,device)]
+                    new,means,masked_means=movement_knn(movement,net,queries[target],m,moves,rgb,distances,
+                                            columns,inputs[1][prefix[:,0]-1],labels)
+                    probs.extend(new)
+                    payload['movement_weights'][source+'_'+target].append(masked_means)
+                    payload['scene_weights'][source+'_'+target].append(means)
                 else:
                     probs=[np.full(len(grid),.5)]*len(METHODS)
                 records=[]

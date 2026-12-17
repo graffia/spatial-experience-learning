@@ -342,7 +342,7 @@ const genCode=fs.readFileSync('spatial/generalization.js','utf8')
 const {genDecode,genLayout}=new Function(genCode+';return {genDecode,genLayout}')()
 const g=data.general
 const csvGen=fs.readFileSync('results/generalization.csv','utf8').trim().split(/\r?\n/).slice(1)
-assert.equal(csvGen.length,240)
+assert.equal(csvGen.length,384)
 for(const target of ['poke','firered']){
  const regions=data.world[target].regions
  const layout=genLayout(regions,target==='poke'?g.zones:null)
@@ -372,11 +372,33 @@ const ge={}
 function ged(id){return ge[id]??={id,value:''}}
 ged('genTarget').value='poke';ged('genSeek').value='11';ged('genLayer').value='prediction'
 const genRows=new Function('DATA','$','canvas','tiles','document','options','editions','pct','let timer,exportRows;'+genCode+';openGeneral();return ()=>exportRows')(data,ged,()=>[ctx,500,400],()=>{},{createElement:()=>({getContext:()=>ctx})},()=>{},{poke:'红版',firered:'火红版'},x=>(100*x).toFixed(2))
-assert.equal(genRows().length,241)
+assert.equal(genRows().length,385)
+assert.match(ged('gw0').innerHTML,/动作 D/)
+assert.equal(ged('gw0').innerHTML.match(/<span/g).length,100)
+ged('genModel').value='2';ged('genModel').onchange()
 assert.match(ged('gl1').textContent,/416 .*1 种图块/)
 ged('genTarget').value='firered';ged('genTarget').onchange()
 assert.match(ged('gl1').textContent,/4497 .*51 种图块/)
 ged('genSeek').value='0';ged('genSeek').oninput()
 assert.match(ged('gs1').innerHTML,/上色准确率 —/)
 ged('genArea').value='1';ged('genArea').onchange()
-console.log('Verified 240 overlays, held-out accuracy and transfer controls')
+console.log('Verified 384 overlays, held-out accuracy and transfer controls')
+
+const probes=JSON.parse(fs.readFileSync('results/entry/probes.json','utf8'))
+assert.deepEqual(data.probes,probes)
+for(const [game,pro] of Object.entries(probes)){
+ let measured=0,complete=0,errors=0
+ for(const row of pro.rows){
+  const [r,y,x,v,e,g]=row,m=data.sets[game][r]
+  assert.ok(y>0&&x>0&&y<m.h-1&&x<m.w-1)
+  const bits=row.slice(10,14)
+  assert.equal(g,bits.includes(-1)?-1:parseInt(bits.join(''),2))
+  if(g>=0)complete++
+  if(bits.every(b=>b<0))assert.equal(row[14],-1)
+  else assert.ok(bits.every(b=>b<0||15*b===row[14]))
+  measured+=bits.filter(b=>b>=0).length
+  errors+=+bits.some((b,i)=>b>=0&&+(row[6+i]>=.5)!==b)
+ }
+ assert.deepEqual([measured,complete,errors],game==='poke'?[6851,825,247]:[8903,1228,513])
+}
+console.log('Verified three-cluster probe records and missing directions')
