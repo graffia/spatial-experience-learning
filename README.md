@@ -2,6 +2,12 @@
 
 [在线 UI](https://graffia.github.io/spatial-experience-learning/) · [离线页面](index.html) · [实验设计与复现](SPATIAL.md) · [历史实验文档](HISTORICAL.md)
 
+## 推箱子实验 · SYASokoban 默认第 1 关
+
+![TinyWorld 第 1 关 97 推回放](results/tinyworld/syasokoban-01.gif)
+
+地图取自 [SYASokoban 默认 90 关](https://github.com/davidjoffe/sokoban/blob/8719493ee18ade34ef047ed343ad97eb7e3d9b6a/data/sokoban/levels/default.txt)。广度优先搜索按推动次数计步，6 个箱子共 97 推归位。回放保留初始画面和每次推动后的画面，省略中间的行走过程。蓝圈标出智能体，黄框标出刚推动的箱子。
+
 ## 单向跳台与三种聚类
 
 [打开方向地形实验](https://graffia.github.io/spatial-experience-learning/#probes) · [红版逐格结果](results/entry/poke_directional.csv) · [火红版逐格结果](results/entry/firered_directional.csv)
