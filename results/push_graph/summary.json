@@ -1,0 +1,46 @@
+[
+  {
+    "pack": "main",
+    "maps": 100,
+    "completed_at_10k": 36,
+    "completed_after_extra": 38,
+    "expanded_at_10k": 672157,
+    "edges_at_10k": 6813046,
+    "graph_seconds_at_10k": 14.2526022,
+    "expanded_per_second": 47160,
+    "edges_per_second": 478021
+  },
+  {
+    "pack": "more",
+    "maps": 565,
+    "completed_at_10k": 52,
+    "completed_after_extra": 53,
+    "expanded_at_10k": 5305966,
+    "edges_at_10k": 75560836,
+    "graph_seconds_at_10k": 239.3958750999999,
+    "expanded_per_second": 22164,
+    "edges_per_second": 315631
+  },
+  {
+    "pack": "classic",
+    "maps": 90,
+    "completed_at_10k": 0,
+    "completed_after_extra": 0,
+    "expanded_at_10k": 900000,
+    "edges_at_10k": 9996596,
+    "graph_seconds_at_10k": 21.416403500000005,
+    "expanded_per_second": 42024,
+    "edges_per_second": 466773
+  },
+  {
+    "pack": "total",
+    "maps": 755,
+    "completed_at_10k": 88,
+    "completed_after_extra": 91,
+    "expanded_at_10k": 6878123,
+    "edges_at_10k": 92370478,
+    "graph_seconds_at_10k": 275.06488079999986,
+    "expanded_per_second": 25005,
+    "edges_per_second": 335813
+  }
+]

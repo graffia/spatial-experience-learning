@@ -1,0 +1,1172 @@
+[
+  {
+    "level": 1,
+    "limit": 2000000,
+    "states": 983557,
+    "status": "solved",
+    "cuts": {
+      "static": 844851,
+      "frozen": 334474,
+      "assignment": 0
+    },
+    "depth": 97,
+    "pushes": 97
+  },
+  {
+    "level": 2,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 60263,
+      "frozen": 57160,
+      "assignment": 0
+    },
+    "depth": 14,
+    "pushes": null
+  },
+  {
+    "level": 3,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 95022,
+      "frozen": 64579,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 4,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 130982,
+      "frozen": 50393,
+      "assignment": 2055
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 5,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "cuts": {
+      "static": 55928,
+      "frozen": 39073,
+      "assignment": 0
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 6,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 140304,
+      "frozen": 122539,
+      "assignment": 13133
+    },
+    "depth": 18,
+    "pushes": null
+  },
+  {
+    "level": 7,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 137454,
+      "frozen": 13657,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 8,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 38874,
+      "frozen": 125479,
+      "assignment": 0
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 9,
+    "limit": 100000,
+    "states": 100007,
+    "status": "limit",
+    "cuts": {
+      "static": 95422,
+      "frozen": 34755,
+      "assignment": 15155
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 10,
+    "limit": 100000,
+    "states": 100009,
+    "status": "limit",
+    "cuts": {
+      "static": 78541,
+      "frozen": 51113,
+      "assignment": 6875
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 11,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 105286,
+      "frozen": 114513,
+      "assignment": 0
+    },
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 12,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 60046,
+      "frozen": 115791,
+      "assignment": 0
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 13,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "cuts": {
+      "static": 104558,
+      "frozen": 40168,
+      "assignment": 0
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 14,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 84597,
+      "frozen": 32153,
+      "assignment": 4691
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 15,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 81111,
+      "frozen": 43301,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 16,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 96307,
+      "frozen": 23213,
+      "assignment": 4551
+    },
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 17,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 115057,
+      "frozen": 28826,
+      "assignment": 1462
+    },
+    "depth": 23,
+    "pushes": null
+  },
+  {
+    "level": 18,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 172378,
+      "frozen": 24851,
+      "assignment": 13403
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 19,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "cuts": {
+      "static": 66713,
+      "frozen": 43102,
+      "assignment": 22351
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 20,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 73088,
+      "frozen": 93913,
+      "assignment": 0
+    },
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 21,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 47364,
+      "frozen": 77972,
+      "assignment": 0
+    },
+    "depth": 15,
+    "pushes": null
+  },
+  {
+    "level": 22,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 71530,
+      "frozen": 14596,
+      "assignment": 0
+    },
+    "depth": 14,
+    "pushes": null
+  },
+  {
+    "level": 23,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 77552,
+      "frozen": 124886,
+      "assignment": 0
+    },
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 24,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 78803,
+      "frozen": 20749,
+      "assignment": 6
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 25,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 86490,
+      "frozen": 49941,
+      "assignment": 4469
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 26,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 139352,
+      "frozen": 37269,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 27,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 33211,
+      "frozen": 68168,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 28,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 61297,
+      "frozen": 44179,
+      "assignment": 1879
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 29,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 65463,
+      "frozen": 22392,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 30,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 55588,
+      "frozen": 17608,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 31,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "cuts": {
+      "static": 62697,
+      "frozen": 31446,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 32,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 79241,
+      "frozen": 83042,
+      "assignment": 15074
+    },
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 33,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 91704,
+      "frozen": 41739,
+      "assignment": 0
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 34,
+    "limit": 100000,
+    "states": 100005,
+    "status": "limit",
+    "cuts": {
+      "static": 93734,
+      "frozen": 18668,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 35,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "cuts": {
+      "static": 79672,
+      "frozen": 67547,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 36,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 75789,
+      "frozen": 37845,
+      "assignment": 0
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 37,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 61759,
+      "frozen": 41727,
+      "assignment": 197
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 38,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 62375,
+      "frozen": 57526,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 39,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 112400,
+      "frozen": 43334,
+      "assignment": 0
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 40,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 57985,
+      "frozen": 78559,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 41,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 150451,
+      "frozen": 23161,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 42,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 26085,
+      "frozen": 78392,
+      "assignment": 11070
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 43,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 70645,
+      "frozen": 55268,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 44,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 57382,
+      "frozen": 15763,
+      "assignment": 9296
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 45,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 114807,
+      "frozen": 36567,
+      "assignment": 0
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 46,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "cuts": {
+      "static": 121879,
+      "frozen": 115654,
+      "assignment": 16120
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 47,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 90456,
+      "frozen": 158857,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 48,
+    "limit": 100000,
+    "states": 100012,
+    "status": "limit",
+    "cuts": {
+      "static": 21160,
+      "frozen": 52226,
+      "assignment": 0
+    },
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 49,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 103678,
+      "frozen": 11252,
+      "assignment": 6924
+    },
+    "depth": 21,
+    "pushes": null
+  },
+  {
+    "level": 50,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 58348,
+      "frozen": 44330,
+      "assignment": 0
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 51,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 58047,
+      "frozen": 63592,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 52,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 56436,
+      "frozen": 39284,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 53,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 112622,
+      "frozen": 18093,
+      "assignment": 5772
+    },
+    "depth": 15,
+    "pushes": null
+  },
+  {
+    "level": 54,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 83406,
+      "frozen": 44552,
+      "assignment": 0
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 55,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "cuts": {
+      "static": 109145,
+      "frozen": 2419,
+      "assignment": 13154
+    },
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 56,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 54394,
+      "frozen": 50657,
+      "assignment": 39312
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 57,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 65464,
+      "frozen": 18728,
+      "assignment": 0
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 58,
+    "limit": 100000,
+    "states": 100008,
+    "status": "limit",
+    "cuts": {
+      "static": 38321,
+      "frozen": 47760,
+      "assignment": 133
+    },
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 59,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "cuts": {
+      "static": 82712,
+      "frozen": 44745,
+      "assignment": 9521
+    },
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 60,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 83238,
+      "frozen": 31944,
+      "assignment": 25663
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 61,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 79880,
+      "frozen": 96993,
+      "assignment": 1474
+    },
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 62,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 56040,
+      "frozen": 67080,
+      "assignment": 8427
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 63,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 72327,
+      "frozen": 33155,
+      "assignment": 0
+    },
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 64,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "cuts": {
+      "static": 59471,
+      "frozen": 49428,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 65,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "cuts": {
+      "static": 48006,
+      "frozen": 20914,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 66,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 55505,
+      "frozen": 14195,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 67,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 84765,
+      "frozen": 43130,
+      "assignment": 8955
+    },
+    "depth": 15,
+    "pushes": null
+  },
+  {
+    "level": 68,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "cuts": {
+      "static": 176717,
+      "frozen": 23446,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 69,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 105577,
+      "frozen": 5859,
+      "assignment": 0
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 70,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 54922,
+      "frozen": 62316,
+      "assignment": 1609
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 71,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 168323,
+      "frozen": 16229,
+      "assignment": 762
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 72,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 139808,
+      "frozen": 46017,
+      "assignment": 0
+    },
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 73,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 121129,
+      "frozen": 19350,
+      "assignment": 14
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 74,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 110417,
+      "frozen": 16490,
+      "assignment": 1
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 75,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 94944,
+      "frozen": 32205,
+      "assignment": 0
+    },
+    "depth": 16,
+    "pushes": null
+  },
+  {
+    "level": 76,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 69365,
+      "frozen": 22695,
+      "assignment": 5591
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 77,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 96584,
+      "frozen": 110085,
+      "assignment": 0
+    },
+    "depth": 15,
+    "pushes": null
+  },
+  {
+    "level": 78,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 38175,
+      "frozen": 34864,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 79,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 172380,
+      "frozen": 131090,
+      "assignment": 0
+    },
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 80,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 116783,
+      "frozen": 17521,
+      "assignment": 14360
+    },
+    "depth": 14,
+    "pushes": null
+  },
+  {
+    "level": 81,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "cuts": {
+      "static": 73574,
+      "frozen": 116618,
+      "assignment": 0
+    },
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 82,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 31046,
+      "frozen": 45690,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 83,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 109112,
+      "frozen": 33555,
+      "assignment": 0
+    },
+    "depth": 18,
+    "pushes": null
+  },
+  {
+    "level": 84,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 134723,
+      "frozen": 37730,
+      "assignment": 0
+    },
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 85,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 164516,
+      "frozen": 56079,
+      "assignment": 0
+    },
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 86,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 111296,
+      "frozen": 67415,
+      "assignment": 0
+    },
+    "depth": 15,
+    "pushes": null
+  },
+  {
+    "level": 87,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 37018,
+      "frozen": 37097,
+      "assignment": 0
+    },
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 88,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "cuts": {
+      "static": 38165,
+      "frozen": 59793,
+      "assignment": 0
+    },
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 89,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "cuts": {
+      "static": 13619,
+      "frozen": 91642,
+      "assignment": 0
+    },
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 90,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "cuts": {
+      "static": 105367,
+      "frozen": 20841,
+      "assignment": 0
+    },
+    "depth": 12,
+    "pushes": null
+  }
+]

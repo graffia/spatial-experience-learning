@@ -2,6 +2,18 @@
 
 [在线 UI](https://graffia.github.io/spatial-experience-learning/) · [离线页面](index.html) · [实验设计与复现](SPATIAL.md) · [历史实验文档](HISTORICAL.md)
 
+## 后续实验与论文
+
+| 实验 | 结果与数据 |
+|---|---|
+| 红版、火红版双向迁移 | [各区域与方法统计](results/ewm/transfer.csv) · [完整结果](results/ewm/transfer.json) |
+| 方向地形下的旋转对照与聚类 | [旋转统计](results/entry/rotation.csv) · [视觉与动作效果重合数据](results/entry/overlap.json) |
+| 动作效果对齐与经验复用机制 | [四维动作表征](results/ewm/profiles4_summary.csv) · [可靠性估计对照](results/ewm/reuse_summary.csv) |
+| 图块分辨率、色度与边缘消融｜实验 47 | [实验记录](results/ewm/tile_inputs.md) · [逐种子结果](results/ewm/tile_inputs.csv) · [对比图](results/ewm/tile_inputs.png) |
+| 实时探索、空间条件修正与旧地图回测｜实验 48 | [实验记录](results/condition_coverage/README.md) · [配对汇总](results/condition_coverage/paired.csv) · [逐地图记录](results/condition_coverage/summary.json) · [探索与回测曲线](results/condition_coverage/curves.png) |
+
+实验 48 的两组轨迹在六张静态地图上完全一致，均未触发条件切换。旧地图回测验证了追加反馈后的保持性。对应章节见[论文第 58–59 页](paper/monograph/EWM.pdf#page=58)和[网页版实验 47](https://graffia.github.io/spatial-experience-learning/paper/monograph/read.html#p58)。
+
 ## 单向跳台与三种聚类
 
 [打开方向地形实验](https://graffia.github.io/spatial-experience-learning/#probes) · [红版逐格结果](results/entry/poke_directional.csv) · [火红版逐格结果](results/entry/firered_directional.csv)

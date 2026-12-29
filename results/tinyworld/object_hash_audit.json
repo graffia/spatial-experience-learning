@@ -1,0 +1,79 @@
+{
+  "test_levels": 78,
+  "test": 22626,
+  "positive": 429,
+  "square": {
+    "train_patterns": 8705,
+    "conflicts": 0,
+    "unseen": 13073,
+    "unseen_patterns": 4417,
+    "unseen_pushes": 297,
+    "tp": 132,
+    "fp": 0,
+    "recall": 0.3076923076923077,
+    "accuracy": 0.986873508353222
+  },
+  "cross": {
+    "train_patterns": 1078,
+    "conflicts": 0,
+    "unseen": 515,
+    "unseen_patterns": 100,
+    "unseen_pushes": 4,
+    "tp": 425,
+    "fp": 0,
+    "recall": 0.9906759906759907,
+    "accuracy": 0.9998232122337134
+  },
+  "axis": {
+    "train_patterns": 182,
+    "conflicts": 0,
+    "unseen": 17,
+    "unseen_patterns": 6,
+    "unseen_pushes": 1,
+    "tp": 428,
+    "fp": 0,
+    "recall": 0.9976689976689976,
+    "accuracy": 0.9999558030584283
+  },
+  "sides": {
+    "train_patterns": 143,
+    "conflicts": 0,
+    "unseen": 7,
+    "unseen_patterns": 3,
+    "unseen_pushes": 0,
+    "tp": 429,
+    "fp": 0,
+    "recall": 1.0,
+    "accuracy": 1.0
+  },
+  "visible": {
+    "tp": 429,
+    "fp": 0,
+    "recall": 1.0,
+    "accuracy": 1.0
+  },
+  "hidden": {
+    "tp": 14,
+    "fp": 298,
+    "recall": 0.03263403263403263,
+    "accuracy": 0.9684875806594184
+  },
+  "agent42": {
+    "tp": 428,
+    "fp": 0,
+    "recall": 0.9976689976689976,
+    "accuracy": 0.9999558030584283
+  },
+  "agent43": {
+    "tp": 428,
+    "fp": 0,
+    "recall": 0.9976689976689976,
+    "accuracy": 0.9999558030584283
+  },
+  "agent44": {
+    "tp": 428,
+    "fp": 0,
+    "recall": 0.9976689976689976,
+    "accuracy": 0.9999558030584283
+  }
+}

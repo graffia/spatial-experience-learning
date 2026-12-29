@@ -1,0 +1,722 @@
+[
+  {
+    "level": 1,
+    "limit": 2000000,
+    "states": 1531710,
+    "status": "solved",
+    "depth": 97,
+    "pushes": 97
+  },
+  {
+    "level": 2,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 3,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 4,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 5,
+    "limit": 100000,
+    "states": 100006,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 6,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 7,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 8,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 9,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 10,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 11,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 12,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 13,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 14,
+    "limit": 100000,
+    "states": 100006,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 15,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 16,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 17,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 20,
+    "pushes": null
+  },
+  {
+    "level": 18,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 19,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 20,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 21,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 22,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 23,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 4,
+    "pushes": null
+  },
+  {
+    "level": 24,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 25,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 26,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 27,
+    "limit": 100000,
+    "states": 100006,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 28,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 29,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 30,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 31,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 32,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 33,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 34,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 35,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 36,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 37,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 38,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 39,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 40,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 41,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 42,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 43,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 44,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 45,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 46,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 47,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 48,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 49,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 14,
+    "pushes": null
+  },
+  {
+    "level": 50,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 51,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 52,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 53,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 15,
+    "pushes": null
+  },
+  {
+    "level": 54,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 7,
+    "pushes": null
+  },
+  {
+    "level": 55,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 56,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 57,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 58,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 59,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 60,
+    "limit": 100000,
+    "states": 100005,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  },
+  {
+    "level": 61,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 62,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 63,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 64,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 65,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 12,
+    "pushes": null
+  },
+  {
+    "level": 66,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 67,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 14,
+    "pushes": null
+  },
+  {
+    "level": 68,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 69,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 70,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 71,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 72,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 8,
+    "pushes": null
+  },
+  {
+    "level": 73,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 74,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 75,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 15,
+    "pushes": null
+  },
+  {
+    "level": 76,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 77,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 78,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 79,
+    "limit": 100000,
+    "states": 100004,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 80,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 81,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 82,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 10,
+    "pushes": null
+  },
+  {
+    "level": 83,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 17,
+    "pushes": null
+  },
+  {
+    "level": 84,
+    "limit": 100000,
+    "states": 100002,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 85,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 6,
+    "pushes": null
+  },
+  {
+    "level": 86,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 13,
+    "pushes": null
+  },
+  {
+    "level": 87,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 88,
+    "limit": 100000,
+    "states": 100001,
+    "status": "limit",
+    "depth": 9,
+    "pushes": null
+  },
+  {
+    "level": 89,
+    "limit": 100000,
+    "states": 100000,
+    "status": "limit",
+    "depth": 5,
+    "pushes": null
+  },
+  {
+    "level": 90,
+    "limit": 100000,
+    "states": 100003,
+    "status": "limit",
+    "depth": 11,
+    "pushes": null
+  }
+]

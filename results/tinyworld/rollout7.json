@@ -1,0 +1,170 @@
+[
+  {
+    "seed": 42,
+    "hits": {
+      "all": {
+        "n": 10160,
+        "middle": 10144,
+        "final": 10134,
+        "both": 10132,
+        "direct": 9635
+      },
+      "push": {
+        "n": 766,
+        "middle": 765,
+        "final": 763,
+        "both": 763,
+        "direct": 512
+      },
+      "double": {
+        "n": 83,
+        "middle": 82,
+        "final": 82,
+        "both": 82,
+        "direct": 48
+      },
+      "stopped": {
+        "n": 80,
+        "middle": 80,
+        "final": 80,
+        "both": 80,
+        "direct": 46
+      },
+      "second": {
+        "n": 337,
+        "middle": 337,
+        "final": 336,
+        "both": 336,
+        "direct": 179
+      },
+      "blocked": {
+        "n": 3724,
+        "middle": 3720,
+        "final": 3718,
+        "both": 3718,
+        "direct": 3506
+      },
+      "repeat": {
+        "n": 2579,
+        "middle": 2573,
+        "final": 2572,
+        "both": 2572,
+        "direct": 2449
+      }
+    },
+    "alignments": 99210,
+    "conflicts": 0
+  },
+  {
+    "seed": 43,
+    "hits": {
+      "all": {
+        "n": 10160,
+        "middle": 10159,
+        "final": 10158,
+        "both": 10158,
+        "direct": 9484
+      },
+      "push": {
+        "n": 766,
+        "middle": 765,
+        "final": 764,
+        "both": 764,
+        "direct": 513
+      },
+      "double": {
+        "n": 83,
+        "middle": 82,
+        "final": 82,
+        "both": 82,
+        "direct": 42
+      },
+      "stopped": {
+        "n": 80,
+        "middle": 80,
+        "final": 80,
+        "both": 80,
+        "direct": 50
+      },
+      "second": {
+        "n": 337,
+        "middle": 337,
+        "final": 336,
+        "both": 336,
+        "direct": 172
+      },
+      "blocked": {
+        "n": 3724,
+        "middle": 3724,
+        "final": 3724,
+        "both": 3724,
+        "direct": 3465
+      },
+      "repeat": {
+        "n": 2579,
+        "middle": 2579,
+        "final": 2579,
+        "both": 2579,
+        "direct": 2478
+      }
+    },
+    "alignments": 99210,
+    "conflicts": 0
+  },
+  {
+    "seed": 44,
+    "hits": {
+      "all": {
+        "n": 10160,
+        "middle": 10159,
+        "final": 10158,
+        "both": 10158,
+        "direct": 9435
+      },
+      "push": {
+        "n": 766,
+        "middle": 765,
+        "final": 764,
+        "both": 764,
+        "direct": 427
+      },
+      "double": {
+        "n": 83,
+        "middle": 82,
+        "final": 82,
+        "both": 82,
+        "direct": 46
+      },
+      "stopped": {
+        "n": 80,
+        "middle": 80,
+        "final": 80,
+        "both": 80,
+        "direct": 25
+      },
+      "second": {
+        "n": 337,
+        "middle": 337,
+        "final": 336,
+        "both": 336,
+        "direct": 151
+      },
+      "blocked": {
+        "n": 3724,
+        "middle": 3724,
+        "final": 3724,
+        "both": 3724,
+        "direct": 3451
+      },
+      "repeat": {
+        "n": 2579,
+        "middle": 2579,
+        "final": 2579,
+        "both": 2579,
+        "direct": 2449
+      }
+    },
+    "alignments": 99210,
+    "conflicts": 0
+  }
+]
